@@ -10,6 +10,7 @@ services:
       APP_SECRET: ${APP_SECRET:-5e3e2b2c8a14e9f743c3a4f15d2a9a4b}
       DATABASE_URL: mysql://db_user:db_password@db:3306/db_name?serverVersion=5.7
       FRANKENPHP_DOCUMENT_ROOT: /app/public
+      SERVER_NAME: :80
     depends_on:
       db:
         condition: service_healthy
