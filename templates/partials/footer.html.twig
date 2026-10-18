@@ -5,12 +5,12 @@
             <a href="https://twitter.com/seeissfrance" 
                target="_blank" 
                rel="noopener"
-               class="text-slate-500 dark:text-gray-400 hover:text-indigo-650 dark:hover:text-indigo-400 text-xl transition-colors duration-300 hover:scale-110 transform"
+               class="text-slate-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 text-xl transition-colors duration-300 hover:scale-110 transform"
                aria-label="Twitter">
                 <i class="fab fa-twitter"></i>
             </a>
             <a href="mailto:contact@seeiss.com" 
-               class="text-slate-500 dark:text-gray-400 hover:text-indigo-650 dark:hover:text-indigo-400 text-xl transition-colors duration-300 hover:scale-110 transform"
+               class="text-slate-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 text-xl transition-colors duration-300 hover:scale-110 transform"
                aria-label="Email">
                 <i class="fas fa-envelope"></i>
             </a>
@@ -19,20 +19,20 @@
         <!-- Copyright & Credits -->
         <div class="text-xs text-slate-500 dark:text-gray-500 max-w-md mx-auto space-y-2">
             <p class="font-light tracking-wide">
-                &copy; {{ "now"|date("Y") }} <span class="text-slate-700 dark:text-gray-400 font-semibold">SeeISS</span>. All rights reserved.
+                &copy; {{ "now"|date("Y") }} <span class="text-slate-700 dark:text-gray-400 font-semibold">SeeISS</span>. {{ 'allRightsReserved'|trans }}
             </p>
             <p>
-                Developed with 💙 by 
+                {{ 'developedBy'|trans }}
                 <a href="https://twitter.com/baptiste_buvron" 
                    target="_blank" 
-                   class="text-indigo-650 dark:text-indigo-400 hover:underline hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors">
+                   class="text-indigo-600 dark:text-indigo-400 hover:underline hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors">
                     Baptiste Buvron
                 </a>
             </p>
             <p class="pt-2">
                 <a href="{{ path('privacy') }}" 
-                   class="text-slate-500 dark:text-gray-400 hover:text-indigo-650 dark:hover:text-indigo-400 hover:underline transition-colors text-xs tracking-wider font-medium">
-                    Privacy Policy
+                   class="text-slate-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors text-xs tracking-wider font-medium">
+                    {{ 'privacyPolicy'|trans }}
                 </a>
             </p>
         </div>

@@ -36,7 +36,7 @@ issVisible: La station spatiale internationale est régulièrement visible à l'
 visiblePoint: Elle apparaît comme un point plus ou moins lumineux.
 timeIss: Ce site indique les horaires de passage de l'ISS ainsi que la direction d'arrivée et de fin.
 siteDescription: Suivez l'ISS en direct et prévoyez ses passages visibles depuis chez vous.
-heroTitle: Suivez <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 dark:from-indigo-400 dark:via-purple-400 dark:to-indigo-300">l'ISS en direct</span> et observez-la depuis chez vous
+heroTitle: Suivez <span class="cosmic-gradient-text">l'ISS en direct</span> et observez-la depuis chez vous
 heroSubtitle: Calculez précisément les horaires, la luminosité et la trajectoire des passages de la Station Spatiale au-dessus de votre position.
 livePromoTitle: Suivi en direct de l'ISS
 livePromoDesc: Regardez la Terre en direct depuis la station et suivez sa trajectoire en temps réel.
@@ -112,3 +112,106 @@ noVehiclesDocked: Aucun véhicule n'est actuellement arrimé.
 noAstronautsOnboard: Aucun astronaute actuellement à bord.
 port: Port
 docked: Arrimé
+
+# Hero & Search
+searchHint: Entrez une ville ou géolocalisez-vous
+useLocation: Utiliser ma position actuelle
+searching: Recherche en cours...
+
+# Table & Passes
+visibilityGuide: "Guide de visibilité :"
+excellent: Excellente
+good: Bonne
+startTime: Début
+maxElevation: Max (Élévation)
+endTime: Fin
+magnitude: Magnitude
+actions: Actions
+sharePass: Partager le passage
+howItWorks: Comment ça marche
+passDetails: Détails du passage de l'ISS
+close: Fermer
+
+# Live HUD
+realtimeCoords: Coordonnées et trajectoire de la station spatiale en temps réel
+pastOrbit: "● Orbite passée (45m)"
+futureOrbit: "● Orbite future (90m)"
+latitude: Latitude
+longitude: Longitude
+altitude: Altitude
+velocity: Vitesse
+
+# Footer
+privacyPolicy: Politique de confidentialité
+allRightsReserved: Tous droits réservés.
+developedBy: Développé avec 💙 par
+
+frenchAstronautsBadge: "Aventure Spatiale Française"
+frenchAstronautsTitle: "Les astronautes français et l'ISS"
+frenchAstronautsSubtitle: "L'ISS survole votre ville à 27 600 km/h. Consultez les horaires de passage et saluez l'équipage."
+sophieAdenotName: "Sophie Adenot"
+sophieAdenotRole: "Mission Epsilon (2026)"
+sophieAdenotDesc: "2e femme astronaute française dans l'espace. De retour sur Terre après sa mission à bord de l'ISS."
+arnaudProstName: "Arnaud Prost"
+arnaudProstRole: "Mission Haven-1 (2027)"
+arnaudProstDesc: "Astronaute de réserve ESA. Vol habité prévu en juillet 2027 sur Haven-1."
+thomasPesquetName: "Thomas Pesquet"
+thomasPesquetRole: "Missions Proxima & Alpha"
+thomasPesquetDesc: "Commandant de l'ISS et vétéran européen avec 396 jours passés en orbite."
+viewProfile: "Voir la fiche"
+statusInIss: "À bord de l'ISS"
+statusReturned: "De retour sur Terre"
+statusPlanned: "Prévu pour 2027"
+statusVeteran: "Vétéran de l'ISS"
+frenchAstronautsWaveTip: "Saluez-les depuis la Terre"
+show: "Afficher"
+hide: "Masquer"
+
+# Calendar Integration
+addToCalendar: "Ajouter à mon agenda"
+googleCalendar: "Google Agenda"
+downloadIcs: "Fichier iCal (.ics / Apple, Outlook, Mobile)"
+calendarPassTitle: "Passage visible de l'ISS (Station Spatiale)"
+calendarPassDesc: "Levez les yeux ! L'ISS traverse le ciel au-dessus de votre ville. Magnitude éclatante, visible à l'œil nu. Faites un signe de la main aux astronautes !"
+
+# Next Pass Feature
+featuredNextPass: "Prochain passage remarquable"
+passStartTime: "Heure de début"
+startsIn: "Dans"
+passInProgress: "Visible actuellement dans le ciel !"
+visibleTonight: "Ce soir"
+visibleTomorrow: "Demain"
+visibleSoon: "Prochainement"
+lookDirection: "Direction"
+maxBrightness: "Luminosité"
+trajectoryPath: "Trajectoire"
+veryBrightDesc: "Exceptionnel : plus brillant que Vénus !"
+goodBrightDesc: "Très lumineux, visible facilement à l'œil nu"
+mediumBrightDesc: "Visibilité modérée"
+seePassDetails: "Voir la trajectoire"
+
+# Quick Cities
+popularCities: "Villes suggérées :"
+
+# Observation Guide
+howToObserveTitle: "Comment observer l'ISS ce soir ?"
+howToObserveSubtitle: "Pas besoin de télescope : l'ISS est le 3ème objet le plus brillant du ciel nocturne après la Lune et Vénus !"
+howToObserveStep1Title: "1. À l'œil nu uniquement"
+howToObserveStep1Desc: "Aucun télescope requis. La station ressemble à un point blanc très lumineux et régulier qui glisse en silence sans aucun clignotement."
+howToObserveStep2Title: "2. Où lever les yeux ?"
+howToObserveStep2Desc: "Repérez la direction d'arrivée et l'élévation dans nos tableaux. Plus l'élévation approche 90°, plus elle passe au-dessus de votre tête !"
+howToObserveStep3Title: "3. La ponctualité de l'espace"
+howToObserveStep3Desc: "Un passage ne dure que 3 à 6 minutes. Sortez 5 minutes avant pour laisser vos yeux s'adapter à la nuit et profitez du spectacle !"
+
+# Telemetry
+telemetrySpeed: "27 600 km/h"
+telemetrySpeedLabel: "Vitesse orbitale"
+telemetryAlt: "~420 km"
+telemetryAltLabel: "Altitude moyenne"
+telemetryOrbit: "92 min"
+telemetryOrbitLabel: "1 tour du monde"
+telemetrySunrises: "16 / jour"
+telemetrySunrisesLabel: "Levers de soleil"
+missionControlTitle: "Centre de Contrôle & Vidéo HD"
+missionControlDesc: "Regardez la Terre en direct depuis les caméras externes de l'ISS et suivez sa position orbitale en temps réel."
+launchLiveTracker: "Ouvrir le Live Tracker"

@@ -38,6 +38,9 @@ RUN apk add --no-cache \
     gd \
     opcache
 
+# Use the default production configuration
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
 # Use production OPcache settings
 RUN { \
         echo 'opcache.memory_consumption=256'; \

@@ -34,7 +34,7 @@
     <!-- Main Hero Block (Image or Video) -->
     <div class="w-full mb-12">
         {% if launch.video and launch.video.url %}
-            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-250 dark:border-gray-800 shadow-sm">
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-200/80 dark:border-gray-800 shadow-sm">
                 <iframe src="{{ launch.video.url | iframe }}" 
                         title="YouTube Webcast" 
                         style="border: 0;"

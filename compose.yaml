@@ -1,9 +1,29 @@
 services:
+  app:
+    image: ghcr.io/baptistebuvron/seeiss:latest
+    container_name: seeiss-app-dev
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: 1
+      APP_SECRET: ${APP_SECRET:-5e3e2b2c8a14e9f743c3a4f15d2a9a4b}
+      DATABASE_URL: mysql://db_user:db_password@db:3306/db_name?serverVersion=5.7
+      FRANKENPHP_DOCUMENT_ROOT: /app/public
+      SERVER_NAME: :80
+    volumes:
+      - .:/app:z
+    depends_on:
+      db:
+        condition: service_healthy
+
   db:
     image: mysql:5.7
     container_name: seeiss-db
+    restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_password}
       MYSQL_DATABASE: db_name
       MYSQL_USER: db_user
       MYSQL_PASSWORD: db_password
@@ -11,6 +31,12 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "db_user", "-pdb_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   mysql_data:
+

@@ -57,6 +57,7 @@ class UpdateDatabaseService
                 $this->setAstronauts($expedition["crew"]);
             }
         }
+        $this->importFrenchAstronauts();
         $this->log("ISS Database Update Completed.");
     }
 
@@ -76,25 +77,28 @@ class UpdateDatabaseService
         $agency = $this->setAgency($astronautData["agency"]);
         if (is_null($astronaut)) {
             $this->log(sprintf("Adding new Astronaut to database: %s (API ID: %d)", $astronautData["name"], $astronautData["id"]));
-            $astronautData = $this->requestTo($astronautData["url"]);
+            if (!isset($astronautData["bio"])) {
+                $astronautData = $this->requestTo($astronautData["url"]);
+            }
             $astronaut = new Astronaut();
             $astronaut->setIdApi($astronautData["id"])
                 ->setUrl($astronautData["url"])
                 ->setName($astronautData["name"])
-                ->setStatus($astronautData["status"]["name"]);
-            if (is_null($astronautData["date_of_death"])) {
+                ->setStatus($astronautData["status"]["name"] ?? 'Active');
+            if (empty($astronautData["date_of_death"])) {
                 $astronaut->setDateOfDeath(null);
             } else {
                 $astronaut->setDateOfDeath(new \DateTime($astronautData["date_of_death"]));
             }
-            $astronaut->setDateOfBirth(new \DateTime($astronautData["date_of_birth"]))
-                ->setNationality($astronautData["nationality"])
-                ->setTwitter($astronautData["twitter"])
-                ->setInstagram($astronautData["instagram"])
-                ->setBio($astronautData["bio"])
-                ->setProfileImg($astronautData["profile_image"])
-                ->setProfileImageThumbnail($astronautData["profile_image_thumbnail"])
-                ->setWiki($astronautData["wiki"]);
+            $birthDate = !empty($astronautData["date_of_birth"]) ? new \DateTime($astronautData["date_of_birth"]) : new \DateTime('1970-01-01');
+            $astronaut->setDateOfBirth($birthDate)
+                ->setNationality($astronautData["nationality"] ?? 'French')
+                ->setTwitter($astronautData["twitter"] ?? null)
+                ->setInstagram($astronautData["instagram"] ?? null)
+                ->setBio($astronautData["bio"] ?? '')
+                ->setProfileImg($astronautData["profile_image"] ?? null)
+                ->setProfileImageThumbnail($astronautData["profile_image_thumbnail"] ?? null)
+                ->setWiki($astronautData["wiki"] ?? null);
         } else {
             $this->log(sprintf("Astronaut already exists in database: %s (API ID: %d)", $astronaut->getName(), $astronaut->getIdApi()));
         }
@@ -105,6 +109,29 @@ class UpdateDatabaseService
         $this->manager->persist($astronaut);
         $this->manager->flush();
         return $astronaut;
+    }
+
+    public function importAstronautById(int $apiId, ?string $role = null): ?Astronaut
+    {
+        $this->log(sprintf("Importing Astronaut API ID %d...", $apiId));
+        $url = sprintf("https://ll.thespacedevs.com/2.2.0/astronaut/%d/?format=json", $apiId);
+        $data = $this->requestTo($url);
+        if ($data && isset($data["id"])) {
+            return $this->setAstronaut($data, $role);
+        }
+        $this->log(sprintf("Failed to retrieve data for astronaut ID %d", $apiId));
+        return null;
+    }
+
+    public function importFrenchAstronauts(): void
+    {
+        $this->log("Checking/Importing French astronauts from API...");
+        // Arnaud Prost (919) - Réserve ESA 2022 / Haven-1 Crew-1 (2027)
+        $this->importAstronautById(919, "Astronaute de réserve ESA • Haven-1 (2027)");
+        // Thomas Pesquet (1) - Vétéran ISS (Exp. 50/51 & 65/66)
+        $this->importAstronautById(1, "Commandant ISS • Vétéran ESA");
+        // Sophie Adenot (747) - Mission Epsilon 2026
+        $this->importAstronautById(747, "Mission Epsilon (2026)");
     }
 
     public function setSpaceStation(array $spaceStationData)

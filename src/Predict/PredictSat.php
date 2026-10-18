@@ -133,7 +133,7 @@ class PredictSat
      * This function calculates the satellite data at t = 0, ie. epoch time
      * The function is called automatically by gtk_sat_data_read_sat.
      */
-    public function sat_data_init_sat(PredictSat $sat, PredictQTH $qth = null)
+    public function sat_data_init_sat(PredictSat $sat, ?PredictQTH $qth = null)
     {
         $obs_geodetic = new PredictGeodetic();
         $obs_set = new PredictObsSet();

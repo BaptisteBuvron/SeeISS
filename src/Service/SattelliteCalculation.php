@@ -55,7 +55,7 @@ class SattelliteCalculation
      * @return array[]
      * @throws PredictException
      */
-    #[ArrayShape(['totalPasses' => "array", 'passes' => "array"])] public function getVisiblePasses(float $lat, float $lon, int $maxdt = 15, TwoLineElement $tleFile = null): array
+    #[ArrayShape(['totalPasses' => "array", 'passes' => "array"])] public function getVisiblePasses(float $lat, float $lon, int $maxdt = 15, ?TwoLineElement $tleFile = null): array
     {
 
         if (is_null($tleFile)) {
@@ -175,7 +175,7 @@ class SattelliteCalculation
      * @throws PredictException
      */
     public
-    function realTime(float $lat, float $lon, TwoLineElement $tleFile = null): array
+    function realTime(float $lat, float $lon, ?TwoLineElement $tleFile = null): array
     {
         if (is_null($tleFile)) {
             $tleFile = $this->getIssTle();

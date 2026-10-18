@@ -1,6 +1,7 @@
 services:
   app:
     image: ${REGISTRY:-ghcr.io}/${REPOSITORY:-baptistebuvron/seeiss}:latest
+    build: .
     restart: unless-stopped
     ports:
       - "8000:80"
@@ -20,6 +21,7 @@ services:
 
   migrations:
     image: ${REGISTRY:-ghcr.io}/${REPOSITORY:-baptistebuvron/seeiss}:latest
+    build: .
     environment:
       APP_ENV: prod
       DATABASE_URL: mysql://db_user:db_password@db:3306/db_name?serverVersion=5.7
@@ -30,6 +32,7 @@ services:
 
   cron:
     image: ${REGISTRY:-ghcr.io}/${REPOSITORY:-baptistebuvron/seeiss}:latest
+    build: .
     restart: unless-stopped
     environment:
       APP_ENV: prod

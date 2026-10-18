@@ -1,5 +1,5 @@
 {% set route_name = app.request.attributes.get('_route') %}
-<header class="w-full bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-slate-250 dark:border-gray-800/60 sticky top-0 z-50 transition-colors duration-300">
+<header class="w-full bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-gray-800/60 sticky top-0 z-50 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
             <!-- Brand / Logo -->
@@ -24,14 +24,15 @@
                 </a>
                 
                 <!-- Wiki Dropdown Group -->
-                <div class="relative group">
-                    <button class="text-sm font-semibold px-4 py-1.5 rounded-lg transition-all duration-200 flex items-center cursor-pointer {% if route_name in ['spacestation', 'agency', 'astronaut', 'launch'] %} bg-white dark:bg-gray-950 text-indigo-650 dark:text-indigo-400 shadow-sm border border-slate-200/50 dark:border-gray-850 {% else %} border border-transparent text-slate-650 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white {% endif %}">
+                <div class="relative group" id="wiki-dropdown-container">
+                    <button id="wiki-dropdown-btn" type="button" class="text-sm font-semibold px-4 py-1.5 rounded-lg transition-all duration-200 flex items-center cursor-pointer {% if route_name in ['spacestation', 'agency', 'astronaut', 'launch'] %} bg-white dark:bg-gray-950 text-indigo-650 dark:text-indigo-400 shadow-sm border border-slate-200/50 dark:border-gray-850 {% else %} border border-transparent text-slate-650 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white {% endif %}">
                         <i class="fas fa-book-open mr-1.5 text-xs"></i> {{ 'spaceWiki'|trans }}
-                        <i class="fas fa-chevron-down ml-1.5 text-[10px] opacity-60 group-hover:rotate-180 transition-transform duration-200"></i>
+                        <i id="wiki-dropdown-chevron" class="fas fa-chevron-down ml-1.5 text-[10px] opacity-60 group-hover:rotate-180 transition-transform duration-200"></i>
                     </button>
                     
-                    <!-- Dropdown Mega Menu -->
-                    <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-[480px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/70 dark:border-gray-800/80 rounded-2xl shadow-xl py-5 px-6 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-250 z-50 grid grid-cols-2 gap-6">
+                    <!-- Dropdown Mega Menu (with seamless hover bridge) -->
+                    <div id="wiki-dropdown-menu" class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[480px] opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50 before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-4">
+                        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/70 dark:border-gray-800/80 rounded-2xl shadow-xl py-5 px-6 grid grid-cols-2 gap-6">
                         <!-- Space Stations & Agencies -->
                         <div class="space-y-4">
                             <div>
@@ -108,6 +109,7 @@
                         </div>
                     </div>
                 </div>
+            </div>
             </nav>
 
             <!-- Language selector, Theme switcher & Mobile toggle -->
@@ -251,34 +253,66 @@
 </header>
 
 {% if route_name == "home" %}
-<!-- Hero branding section -->
-<div class="text-center py-16 sm:py-20 px-4 max-w-4xl mx-auto space-y-6">
-    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight sm:leading-tight">
-        {{ 'heroTitle'|trans|raw }}
-    </h1>
-    <p class="text-base sm:text-xl text-slate-600 dark:text-gray-300 font-medium max-w-2xl mx-auto leading-relaxed">
-        {{ 'heroSubtitle'|trans }}
-    </p>
+<!-- Hero branding section with Cosmic Ambience -->
+<div class="relative text-center py-12 sm:py-16 px-4 max-w-5xl mx-auto space-y-8 overflow-hidden">
+    <!-- Starfield dots background -->
+    <div class="starfield-container" aria-hidden="true">
+        <span class="star-dot w-1 h-1 top-6 left-12" style="--twinkle-dur: 3s; --twinkle-op: 0.6;"></span>
+        <span class="star-dot w-1.5 h-1.5 top-14 right-20" style="--twinkle-dur: 4.5s; --twinkle-op: 0.8;"></span>
+        <span class="star-dot w-1 h-1 top-28 left-1/4" style="--twinkle-dur: 2.5s; --twinkle-op: 0.5;"></span>
+        <span class="star-dot w-2 h-2 top-10 right-1/3" style="--twinkle-dur: 5s; --twinkle-op: 0.9;"></span>
+        <span class="star-dot w-1 h-1 bottom-12 left-16" style="--twinkle-dur: 3.2s; --twinkle-op: 0.7;"></span>
+        <span class="star-dot w-1.5 h-1.5 bottom-8 right-14" style="--twinkle-dur: 4s; --twinkle-op: 0.75;"></span>
+    </div>
+
+    <div class="relative z-10 space-y-4">
+        <!-- Live Orbital Telemetry Badge -->
+        <div class="inline-flex items-center space-x-2 bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 px-4 py-1.5 rounded-full text-xs font-semibold text-indigo-700 dark:text-indigo-300 shadow-sm backdrop-blur-md animate-float-slow">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span>ISS • 27 600 km/h • Alt: ~420 km • 16 levers de soleil / jour</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight sm:leading-tight">
+            {{ 'heroTitle'|trans|raw }}
+        </h1>
+        <p class="text-base sm:text-xl text-slate-600 dark:text-gray-300 font-medium max-w-2xl mx-auto leading-relaxed">
+            {{ 'heroSubtitle'|trans }}
+        </p>
+    </div>
     
-    <!-- Search card -->
-    <div class="max-w-md mx-auto mt-8 bg-white/80 dark:bg-gray-900/60 backdrop-blur-md border border-slate-250 dark:border-gray-800/80 rounded-2xl p-6 shadow-xl text-slate-800 dark:text-gray-100 text-left">
-        <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
-            {% trans %}passesText{% endtrans %}
-        </h2>
+    <!-- Hero Main Search Console (Prominent, Wide, Ultra-clean, Minimum Clicks) -->
+    <div class="relative z-10 max-w-3xl mx-auto bg-white/95 dark:bg-gray-900/90 backdrop-blur-xl border border-slate-200/90 dark:border-indigo-500/30 rounded-3xl p-4 sm:p-6 shadow-2xl shadow-indigo-500/10 dark:shadow-indigo-500/20 text-slate-800 dark:text-gray-100 text-left transition-all ring-1 ring-slate-900/5 dark:ring-white/10 cosmic-glow">
+        <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 flex items-center space-x-1.5">
+                <i class="fas fa-satellite text-xs animate-pulse"></i>
+                <span>{% trans %}passesText{% endtrans %}</span>
+            </span>
+            <span class="text-[11px] font-semibold text-slate-400 dark:text-gray-500 hidden sm:inline">
+                {{ 'searchHint'|trans }}
+            </span>
+        </div>
         
-        <form action="{{ path('home') }}" method="POST" id="formLocation" class="space-y-4">
-            <div class="relative">
+        <form action="{{ path('home') }}" method="POST" id="formLocation" class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-grow">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 dark:text-gray-500">
+                    <i class="fas fa-search text-base"></i>
+                </div>
+                
                 <input id="location" 
-                       class="w-full bg-slate-50 dark:bg-gray-950/60 border border-slate-250 dark:border-gray-850 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm" 
+                       class="w-full bg-slate-50/80 dark:bg-gray-950/80 border border-slate-200 dark:border-gray-800 rounded-2xl pl-11 pr-28 py-4 text-base sm:text-lg font-medium text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all shadow-inner" 
                        type="text" 
                        placeholder="{% if info.city %}{{ info.city }}{% else %}{% trans %}city{% endtrans %}{% endif %}" 
                        value=""/>
+                       
                 <button type="button" 
                         id="localisation" 
-                        class="absolute right-2 top-2 bg-slate-200 hover:bg-slate-300 dark:bg-gray-800 dark:hover:bg-gray-700 border border-slate-300 dark:border-gray-750 text-indigo-650 dark:text-indigo-400 rounded-lg px-3 py-1.5 text-xs font-medium transition-all flex items-center space-x-1"
-                        title="Use current location">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span class="hidden sm:inline">GPS</span>
+                        class="absolute right-2 top-2 bottom-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 border border-indigo-200/60 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-300 rounded-xl px-3.5 text-xs font-semibold transition-all flex items-center space-x-1.5 shadow-sm active:scale-95 cursor-pointer"
+                        title="{{ 'useLocation'|trans }}">
+                    <i class="fas fa-map-marker-alt text-indigo-500"></i>
+                    <span>GPS</span>
                 </button>
             </div>
             
@@ -288,10 +322,25 @@
             
             <button id="buttonSubmit" 
                     type="submit" 
-                    class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all text-sm">
-                {% trans %}send{% endtrans %}
+                    class="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold py-4 px-8 rounded-2xl shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-base flex items-center justify-center space-x-2 shrink-0 cursor-pointer">
+                <span>{% trans %}send{% endtrans %}</span>
+                <i class="fas fa-arrow-right text-sm"></i>
             </button>
         </form>
+
+        <!-- Quick 1-Click City Pills -->
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-gray-800/60 flex items-center flex-wrap gap-2 text-xs">
+            <span class="text-slate-400 dark:text-gray-500 font-medium mr-1 flex items-center">
+                <i class="fas fa-sparkles text-indigo-400 mr-1.5"></i>{{ 'popularCities'|trans }}
+            </span>
+            {% for cityPill in ['Paris', 'Toulouse', 'Lyon', 'Marseille', 'Bordeaux', 'Bruxelles', 'Montréal'] %}
+                <button type="button" 
+                        class="quick-city-btn px-2.5 py-1 rounded-lg bg-slate-100/80 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 dark:bg-gray-800/60 dark:hover:bg-indigo-950/60 dark:text-gray-300 dark:hover:text-indigo-300 border border-slate-200/60 dark:border-gray-700 transition-all font-medium cursor-pointer active:scale-95 focus:outline-none"
+                        data-city="{{ cityPill }}">
+                    {{ cityPill }}
+                </button>
+            {% endfor %}
+        </div>
     </div>
 </div>
 {% endif %}
@@ -366,6 +415,68 @@
                             window.showToast('Page link copied to clipboard!');
                         }
                     }
+                }
+            });
+        }
+
+        // SpaceWiki Dropdown Controller (Persistent on Click & Hover-Grace)
+        const wikiContainer = document.getElementById('wiki-dropdown-container');
+        const wikiBtn = document.getElementById('wiki-dropdown-btn');
+        const wikiMenu = document.getElementById('wiki-dropdown-menu');
+        const wikiChevron = document.getElementById('wiki-dropdown-chevron');
+
+        if (wikiContainer && wikiBtn && wikiMenu) {
+            let isPinned = false;
+            let hideTimeout = null;
+
+            const openWiki = () => {
+                if (hideTimeout) {
+                    clearTimeout(hideTimeout);
+                    hideTimeout = null;
+                }
+                wikiMenu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+                wikiMenu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                if (wikiChevron) wikiChevron.classList.add('rotate-180');
+            };
+
+            const closeWiki = (force = false) => {
+                if (isPinned && !force) return;
+                wikiMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                wikiMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                if (wikiChevron) wikiChevron.classList.remove('rotate-180');
+            };
+
+            // Seamless hover with 300ms grace period so moving mouse down never abruptly closes it
+            wikiContainer.addEventListener('mouseenter', openWiki);
+            wikiContainer.addEventListener('mouseleave', () => {
+                hideTimeout = setTimeout(() => closeWiki(false), 300);
+            });
+
+            // Click button to toggle persistent / pinned state
+            wikiBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                isPinned = !isPinned;
+                if (isPinned) {
+                    openWiki();
+                } else {
+                    closeWiki(true);
+                }
+            });
+
+            // Close when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!wikiContainer.contains(e.target)) {
+                    isPinned = false;
+                    closeWiki(true);
+                }
+            });
+
+            // Close on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    isPinned = false;
+                    closeWiki(true);
                 }
             });
         }

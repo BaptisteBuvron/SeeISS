@@ -35,7 +35,7 @@ issVisible: The International Space Station is regularly visible to the naked ey
 visiblePoint: It appears as a more or less luminous point.
 timeIss: This website indicates the ISS passages and their direction of arrival and ending.
 siteDescription: Track the ISS live and predict its visible passes from your location.
-heroTitle: Track <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 dark:from-indigo-400 dark:via-purple-400 dark:to-indigo-300">the ISS live</span> and spot it from your home
+heroTitle: Track <span class="cosmic-gradient-text">the ISS live</span> and spot it from your home
 heroSubtitle: Accurately predict the timing, brightness, and path of visible passes over your location in real time.
 livePromoTitle: Live ISS Tracker
 livePromoDesc: Watch Earth live from the space station and track its trajectory in real time.
@@ -111,3 +111,107 @@ noVehiclesDocked: No vehicles are currently docked.
 noAstronautsOnboard: No astronauts currently onboard.
 port: Port
 docked: Docked
+
+# Hero & Search
+searchHint: Enter a city or use your location
+useLocation: Use current location
+searching: Searching...
+
+# Table & Passes
+visibilityGuide: "Visibility guide:"
+excellent: Excellent
+good: Good
+startTime: Start Time
+maxElevation: Max (Elevation)
+endTime: End Time
+magnitude: Magnitude
+actions: Actions
+sharePass: Share pass
+howItWorks: How it works
+passDetails: ISS Pass Details
+close: Close
+
+# Live HUD
+realtimeCoords: Real-time coordinates and trajectory of the space station
+pastOrbit: "● Past Orbit (45m)"
+futureOrbit: "● Future Orbit (90m)"
+latitude: Latitude
+longitude: Longitude
+altitude: Altitude
+velocity: Velocity
+
+# Footer
+privacyPolicy: Privacy Policy
+allRightsReserved: All rights reserved.
+developedBy: Developed with 💙 by
+
+# French Astronauts Feature
+frenchAstronautsBadge: "French & European Spaceflight"
+frenchAstronautsTitle: "French Astronauts and the ISS"
+frenchAstronautsSubtitle: "The ISS flies over your city at 27,600 km/h. Check pass times and wave to the crew."
+sophieAdenotName: "Sophie Adenot"
+sophieAdenotRole: "Epsilon Mission (2026)"
+sophieAdenotDesc: "2nd French female astronaut in space. Back on Earth after her mission aboard the ISS."
+arnaudProstName: "Arnaud Prost"
+arnaudProstRole: "Haven-1 Mission (2027)"
+arnaudProstDesc: "ESA reserve astronaut. Orbital flight scheduled for July 2027 on Haven-1."
+thomasPesquetName: "Thomas Pesquet"
+thomasPesquetRole: "Proxima & Alpha Missions"
+thomasPesquetDesc: "ISS Commander and European veteran with 396 days spent in orbit."
+viewProfile: "View profile"
+statusInIss: "Aboard the ISS"
+statusReturned: "Back on Earth"
+statusPlanned: "Planned for 2027"
+statusVeteran: "ISS Veteran"
+frenchAstronautsWaveTip: "Wave from the ground"
+show: "Show"
+hide: "Hide"
+
+# Calendar Integration
+addToCalendar: "Add to Calendar"
+googleCalendar: "Google Calendar"
+downloadIcs: "iCal File (.ics / Apple, Outlook, Mobile)"
+calendarPassTitle: "Visible ISS Pass (International Space Station)"
+calendarPassDesc: "Look up! The ISS is crossing the sky over your city. Brilliant magnitude, visible to the naked eye. Wave to the astronauts!"
+
+# Next Pass Feature
+featuredNextPass: "Featured Next Visible Pass"
+passStartTime: "Start Time"
+startsIn: "Starts in"
+passInProgress: "Visible in the sky right now!"
+visibleTonight: "Tonight"
+visibleTomorrow: "Tomorrow"
+visibleSoon: "Upcoming"
+lookDirection: "Direction"
+maxBrightness: "Brightness"
+trajectoryPath: "Trajectory"
+veryBrightDesc: "Exceptional: brighter than Venus!"
+goodBrightDesc: "Very bright, easily visible to the naked eye"
+mediumBrightDesc: "Moderate visibility"
+seePassDetails: "View trajectory"
+
+# Quick Cities
+popularCities: "Suggested cities:"
+
+# Observation Guide
+howToObserveTitle: "How to Spot the ISS Tonight?"
+howToObserveSubtitle: "No telescope required: the ISS is the 3rd brightest object in the night sky after the Moon and Venus!"
+howToObserveStep1Title: "1. Naked Eye Only"
+howToObserveStep1Desc: "No telescope or binoculars needed. The station appears as a steady, brilliant white light gliding silently across the sky without blinking."
+howToObserveStep2Title: "2. Where to Look?"
+howToObserveStep2Desc: "Check the arrival direction and peak elevation in our tables. The closer the elevation is to 90°, the more directly overhead it passes!"
+howToObserveStep3Title: "3. Space Punctuality"
+howToObserveStep3Desc: "A pass lasts between 2 and 6 minutes only. Step outside 5 minutes beforehand to let your eyes adapt to the darkness!"
+
+# Telemetry
+telemetrySpeed: "27,600 km/h"
+telemetrySpeedLabel: "Orbital speed"
+telemetryAlt: "~420 km"
+telemetryAltLabel: "Average altitude"
+telemetryOrbit: "92 min"
+telemetryOrbitLabel: "1 Earth orbit"
+telemetrySunrises: "16 / day"
+telemetrySunrisesLabel: "Sunrises"
+missionControlTitle: "Mission Control & Live HD Video"
+missionControlDesc: "Watch Earth live from the external cameras of the ISS and track its real-time orbital path around the globe."
+launchLiveTracker: "Launch Live Tracker"
