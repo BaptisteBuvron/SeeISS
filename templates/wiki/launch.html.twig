@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% block title %}SeeISS - Launch: {{ launch.name }}{% endblock %}
+{% block title %}{{ 'titleLaunch'|trans }} {{ launch.name }}{% endblock %}
 
 {% block body %}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 dark:text-gray-250 wiki-passage-container">
@@ -36,7 +36,7 @@
         {% if launch.video and launch.video.url %}
             <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-200/80 dark:border-gray-800 shadow-sm">
                 <iframe src="{{ launch.video.url | iframe }}" 
-                        title="YouTube Webcast" 
+                        title="{{ 'webcast'|trans }}" 
                         style="border: 0;"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowfullscreen
@@ -95,6 +95,7 @@
                 </div>
             </div>
 
+            {% if launch.spaceCraft %}
             <!-- Spacecraft payload details -->
             <div class="space-y-4 wiki-passage-container">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
@@ -125,7 +126,7 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-gray-400 font-mono pt-1">
-                            <span>Crew: <strong class="text-slate-700 dark:text-gray-300">{{ launch.spaceCraft.spaceCraftConfig.crewCapacity ?: '0' }}</strong></span>
+                            <span>{{ 'crewLabel'|trans }}: <strong class="text-slate-700 dark:text-gray-300">{{ launch.spaceCraft.spaceCraftConfig.crewCapacity ?: '0' }}</strong></span>
                             <span>&bull;</span>
                             <span>{% trans %}status{% endtrans %}: <strong class="text-slate-700 dark:text-gray-300">{{ launch.spaceCraft.status }}</strong></span>
                         </div>
@@ -142,6 +143,24 @@
                     </div>
                 </div>
             </div>
+            {% elseif launch.missionName or launch.missionDescription %}
+            <!-- Mission payload (no spacecraft known for this launch) -->
+            <div class="space-y-4 wiki-passage-container">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
+                    {% trans %}spacecraftPayload{% endtrans %}
+                </h2>
+                <div class="space-y-2">
+                    {% if launch.missionName %}
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">{{ launch.missionName }}</h4>
+                    {% endif %}
+                    {% if launch.missionDescription %}
+                        <div class="text-slate-700 dark:text-gray-300 leading-relaxed text-base font-medium">
+                            {{ launch.missionDescription | translate_db(app.request.locale) }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
 
             <!-- Mission Crew List -->
             {% if launch.launchCrew.count > 0 %}
@@ -198,10 +217,12 @@
                         <span class="text-slate-500 dark:text-gray-400">{% trans %}launcherLabel{% endtrans %}</span>
                         <span class="font-bold text-slate-800 dark:text-white font-mono">{{ launch.launcher.name }}</span>
                     </div>
+                    {% if launch.spaceCraft %}
                     <div class="flex justify-between py-3">
                         <span class="text-slate-500 dark:text-gray-400">{% trans %}payloadStage{% endtrans %}</span>
                         <span class="font-bold text-slate-800 dark:text-white font-mono">{{ launch.spaceCraft.name }}</span>
                     </div>
+                    {% endif %}
                     <div class="flex justify-between py-3">
                         <span class="text-slate-500 dark:text-gray-400">{% trans %}windowStart{% endtrans %}</span>
                         <span class="font-bold text-slate-800 dark:text-white font-mono">{{ launch.windowStart | date('Y-m-d H:i') }} UTC</span>

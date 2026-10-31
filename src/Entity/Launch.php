@@ -92,6 +92,16 @@ class Launch
      */
     private $infographic;
 
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     */
+    private $missionName;
+
+    /**
+     * @ORM\Column(type="text", nullable=true)
+     */
+    private $missionDescription;
+
     public function __construct()
     {
         $this->launchCrew = new ArrayCollection();
@@ -278,6 +288,30 @@ class Launch
     public function setInfographic(?string $infographic): self
     {
         $this->infographic = $infographic;
+
+        return $this;
+    }
+
+    public function getMissionName(): ?string
+    {
+        return $this->missionName;
+    }
+
+    public function setMissionName(?string $missionName): self
+    {
+        $this->missionName = $missionName;
+
+        return $this;
+    }
+
+    public function getMissionDescription(): ?string
+    {
+        return $this->missionDescription;
+    }
+
+    public function setMissionDescription(?string $missionDescription): self
+    {
+        $this->missionDescription = $missionDescription;
 
         return $this;
     }

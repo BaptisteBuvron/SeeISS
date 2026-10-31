@@ -6,6 +6,7 @@ use App\Service\UpdateDatabaseService;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 class ImportAstronautCommand extends Command
@@ -23,12 +24,21 @@ class ImportAstronautCommand extends Command
     {
         $this
             ->setDescription('Import an astronaut by Launch Library API ID or import French astronauts')
-            ->addArgument('id', InputArgument::OPTIONAL, 'Astronaut API ID (e.g. 919 for Arnaud Prost, 1 for Thomas Pesquet). If omitted, imports notable French astronauts.');
+            ->addArgument('id', InputArgument::OPTIONAL, 'Astronaut API ID (e.g. 919 for Arnaud Prost, 1 for Thomas Pesquet). If omitted, imports notable French astronauts.')
+            ->addOption('history', null, InputOption::VALUE_NONE, 'Import past missions (launches) of French astronauts already in database')
+            ->addOption('all-french', null, InputOption::VALUE_NONE, 'With --history: import every French astronaut known by Launch Library');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $id = $input->getArgument('id');
+
+        if ($input->getOption('history') || $input->getOption('all-french')) {
+            $output->writeln('Importing past missions of French astronauts...');
+            $this->updateService->importFrenchAstronautsHistory((bool)$input->getOption('all-french'));
+            $output->writeln('<info>Missions history imported!</info>');
+            return Command::SUCCESS;
+        }
 
         if ($id) {
             $output->writeln(sprintf('Importing astronaut ID %d from Launch Library API...', $id));

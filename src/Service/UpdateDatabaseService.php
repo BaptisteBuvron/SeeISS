@@ -117,7 +117,9 @@ class UpdateDatabaseService
         $url = sprintf("https://ll.thespacedevs.com/2.2.0/astronaut/%d/?format=json", $apiId);
         $data = $this->requestTo($url);
         if ($data && isset($data["id"])) {
-            return $this->setAstronaut($data, $role);
+            $astronaut = $this->setAstronaut($data, $role);
+            $this->importAstronautFlights($astronaut, $data);
+            return $astronaut;
         }
         $this->log(sprintf("Failed to retrieve data for astronaut ID %d", $apiId));
         return null;
@@ -132,6 +134,65 @@ class UpdateDatabaseService
         $this->importAstronautById(1, "Commandant ISS • Vétéran ESA");
         // Sophie Adenot (747) - Mission Epsilon 2026
         $this->importAstronautById(747, "Mission Epsilon (2026)");
+    }
+
+    /**
+     * Import every past mission (flights) of an astronaut and link him to the launch crew.
+     * Flights come from the "flights" list of the Launch Library astronaut detail.
+     *
+     * @return int number of launches linked to the astronaut
+     */
+    public function importAstronautFlights(Astronaut $astronaut, array $astronautData): int
+    {
+        $linked = 0;
+        foreach ($astronautData["flights"] ?? [] as $flight) {
+            try {
+                $launch = $this->setLaunch($flight);
+                if (!$launch->getLaunchCrew()->contains($astronaut)) {
+                    $launch->addLaunchCrew($astronaut);
+                    $this->manager->persist($launch);
+                    $this->manager->flush();
+                }
+                $linked++;
+            } catch (\Throwable $e) {
+                $this->log(sprintf("Could not import flight %s for %s: %s", $flight["name"] ?? $flight["id"] ?? '?', $astronaut->getName(), $e->getMessage()));
+            }
+        }
+        $this->log(sprintf("%s: %d mission(s) linked.", $astronaut->getName(), $linked));
+        return $linked;
+    }
+
+    /**
+     * Import (or refresh) past missions of French astronauts.
+     * By default only the French astronauts already in database are refreshed.
+     * With $allFrench, every French astronaut known by Launch Library is imported.
+     */
+    public function importFrenchAstronautsHistory(bool $allFrench = false): void
+    {
+        $ids = [];
+        if ($allFrench) {
+            $url = "https://ll.thespacedevs.com/2.2.0/astronaut/?nationality=French&limit=100&format=json";
+            while ($url) {
+                $page = $this->requestTo($url);
+                foreach ($page["results"] ?? [] as $result) {
+                    $ids[] = (int)$result["id"];
+                }
+                $url = $page["next"] ?? null;
+            }
+        } else {
+            $astronauts = $this->manager->getRepository(Astronaut::class)
+                ->createQueryBuilder('a')
+                ->where('LOWER(a.nationality) LIKE :nat')
+                ->setParameter('nat', '%french%')
+                ->getQuery()
+                ->getResult();
+            foreach ($astronauts as $astronaut) {
+                $ids[] = $astronaut->getIdApi();
+            }
+        }
+        foreach (array_unique($ids) as $id) {
+            $this->importAstronautById($id);
+        }
     }
 
     public function setSpaceStation(array $spaceStationData)
@@ -301,6 +362,12 @@ class UpdateDatabaseService
     {
         $launchRepo = $this->manager->getRepository(Launch::class);
         $launch = $launchRepo->findOneBy(array('idApi' => $launchData['id']));
+        if (!is_null($launch) && is_null($launch->getMissionName()) && is_null($launch->getMissionDescription())) {
+            // Launch imported before mission/payload support: backfill once
+            $this->fillLaunchPayload($launch, $this->requestTo($launchData["url"]));
+            $this->manager->persist($launch);
+            $this->manager->flush();
+        }
         if (is_null($launch)){
             $this->log(sprintf("Adding new Launch to database: %s (API ID: %s)", $launchData["name"] ?? 'Unknown Launch', $launchData["id"]));
             $launchData = $this->requestTo($launchData["url"]);
@@ -310,22 +377,58 @@ class UpdateDatabaseService
                 ->setUrl($launchData["url"])
                 ->setSlug($launchData["slug"])
                 ->setStatus($launchData["status"]["name"])
-                ->setWindowStart(new \DateTime($launchData["window_start"]))
-                ->setWindowEnd(new \DateTime($launchData["window_end"]))
+                ->setWindowStart(new \DateTime($launchData["window_start"] ?? $launchData["net"]))
+                ->setWindowEnd(new \DateTime($launchData["window_end"] ?? $launchData["net"]))
                 ->setLaunchServiceProvider($this->setAgency($launchData["launch_service_provider"]))
                 ->setLauncher($this->setLauncher($launchData["rocket"]["configuration"]))
-                ->setImage($launchData["image"])
-                ->setInfographic($launchData["infographic"]);
-            if (count($launchData["vidURLs"]) > 0){
+                ->setImage($launchData["image"] ?? null)
+                ->setInfographic($launchData["infographic"] ?? null);
+            if (count($launchData["vidURLs"] ?? []) > 0){
                 $launch->setVideo($this->setVideo($launchData["vidURLs"][0]));
             }
-            foreach ($launchData["rocket"]["spacecraft_stage"]["launch_crew"] as $crew){
+            foreach ($launchData["rocket"]["spacecraft_stage"]["launch_crew"] ?? [] as $crew){
                 $launch->addLaunchCrew($this->setAstronaut($crew["astronaut"]));
             }
+            $this->fillLaunchPayload($launch, $launchData);
             $this->manager->persist($launch);
             $this->manager->flush();
         }
         return $launch;
+    }
+
+    /**
+     * Fill the payload of a launch: mission (name/description) and, when the API
+     * knows it, the spacecraft carried by the launch.
+     */
+    private function fillLaunchPayload(Launch $launch, array $launchData): void
+    {
+        $mission = $launchData["mission"] ?? null;
+        $launch->setMissionName($mission["name"] ?? '')
+            ->setMissionDescription($mission["description"] ?? '');
+
+        $spaceCraftData = $launchData["rocket"]["spacecraft_stage"]["spacecraft"] ?? null;
+        if (empty($spaceCraftData["id"]) || !is_null($launch->getSpaceCraft())) {
+            return;
+        }
+        try {
+            $spaceCraft = $this->manager->getRepository(SpaceCraft::class)->findOneBy(array('idApi' => $spaceCraftData['id']));
+            if (is_null($spaceCraft)) {
+                $this->log(sprintf("Adding new SpaceCraft to database: %s (API ID: %d)", $spaceCraftData["name"], $spaceCraftData["id"]));
+                $spaceCraft = new SpaceCraft();
+                $spaceCraft->setIdApi($spaceCraftData['id'])
+                    ->setUrl($spaceCraftData["url"])
+                    ->setName($spaceCraftData["name"])
+                    ->setStatus($spaceCraftData["status"]["name"] ?? 'Unknown')
+                    ->setDescription($spaceCraftData["description"] ?? '')
+                    ->setSpaceCraftConfig($this->setSpaceCraftConfig($spaceCraftData["spacecraft_config"]));
+            } elseif (!is_null($spaceCraft->getLaunch()) && $spaceCraft->getLaunch() !== $launch) {
+                // A spacecraft can only be bound to one launch (one-to-one): reused vehicles keep their first launch
+                return;
+            }
+            $launch->setSpaceCraft($spaceCraft);
+        } catch (\Throwable $e) {
+            $this->log(sprintf("Could not import spacecraft for launch %s: %s", $launch->getName(), $e->getMessage()));
+        }
     }
 
     public function setVideo(array $videoData):Video
