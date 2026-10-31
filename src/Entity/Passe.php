@@ -5,6 +5,8 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\OpenApi\Model\Operation;
+use ApiPlatform\OpenApi\Model\Parameter;
 use App\State\PasseProvider;
 use App\Predict\PredictVector;
 use JetBrains\PhpStorm\ArrayShape;
@@ -14,47 +16,39 @@ use JetBrains\PhpStorm\ArrayShape;
         new GetCollection(
             uriTemplate: '/passes',
             provider: PasseProvider::class,
-            openapiContext: [
-                "summary" => "Return a list of all visible passes of the ISS",
-                "parameters" => [
-                    [
-                        "name" => "lat",
-                        "in" => "query",
-                        "description" => "Choose the latitude of passes. If incorrect value is given, it will be converted to 0. ",
-                        "required" => true,
-                        "schema" => [
-                            "type" => "number"
-                        ]
-                    ],
-                    [
-                        "name" => "lon",
-                        "in" => "query",
-                        "description" => "Choose the longitude of passes. If incorrect value is given, it will be converted to 0.",
-                        "required" => true,
-                        "schema" => [
-                            "type" => "number"
-                        ]
-                    ],
-                    [
-                        "name" => "day",
-                        "in" => "query",
-                        "description" => "How many days will be calculated ?",
-                        "required" => false,
-                        "schema" => [
-                            "type" => "integer"
-                        ]
-                    ],
-                    [
-                        "name" => "lang",
-                        "in" => "query",
-                        "description" => "Choose the lang of the date",
-                        "required" => false,
-                        "schema" => [
-                            "type" => "string"
-                        ]
-                    ]
+            openapi: new Operation(
+                summary: 'Return a list of all visible passes of the ISS',
+                parameters: [
+                    new Parameter(
+                        name: 'lat',
+                        in: 'query',
+                        description: 'Choose the latitude of passes. If incorrect value is given, it will be converted to 0. ',
+                        required: true,
+                        schema: ['type' => 'number']
+                    ),
+                    new Parameter(
+                        name: 'lon',
+                        in: 'query',
+                        description: 'Choose the longitude of passes. If incorrect value is given, it will be converted to 0.',
+                        required: true,
+                        schema: ['type' => 'number']
+                    ),
+                    new Parameter(
+                        name: 'day',
+                        in: 'query',
+                        description: 'How many days will be calculated ?',
+                        required: false,
+                        schema: ['type' => 'integer']
+                    ),
+                    new Parameter(
+                        name: 'lang',
+                        in: 'query',
+                        description: 'Choose the lang of the date',
+                        required: false,
+                        schema: ['type' => 'string']
+                    ),
                 ]
-            ]
+            )
         )
     ],
     paginationEnabled: false
