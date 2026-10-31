@@ -90,6 +90,10 @@ body {
   background: #111827 !important;
   color: #f3f4f6 !important;
 }
+/* Dark map from standard OSM tiles (no API key needed) */
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
 
 .leaflet-bar a {
   background-color: #ffffff !important;

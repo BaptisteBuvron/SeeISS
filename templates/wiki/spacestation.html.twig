@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% block title %}SeeISS - Space Station: {{ spaceStation.name }}{% endblock %}
+{% block title %}{{ 'titleSpaceStation'|trans }} {{ spaceStation.name }}{% endblock %}
 
 {% block body %}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 dark:text-gray-200 wiki-passage-container">
@@ -12,7 +12,7 @@
             {{ spaceStation.name }}
         </h1>
         <p class="text-slate-500 dark:text-gray-400 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Discover the technical specifications, active crew, and docked cargo or crew spacecraft currently in orbit.
+            {{ 'spaceStationIntro'|trans }}
         </p>
     </div>
 
@@ -31,7 +31,7 @@
             <!-- Mission Description -->
             <div class="space-y-4 wiki-passage-container">
                 <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase tracking-wider text-xs text-slate-400 dark:text-gray-500">
-                    Mission Description
+                    {{ 'missionDescription'|trans }}
                 </h2>
                 <div class="text-slate-700 dark:text-gray-300 leading-relaxed text-base sm:text-lg text-justify whitespace-pre-line font-medium">
                     {{ spaceStation.description | translate_db(app.request.locale) }}
@@ -64,7 +64,7 @@
                                             {{ docking.spaceCraft.spaceCraftConfig.agency.name }}
                                         </a>
                                         <span>&bull;</span>
-                                        <span>Port: <strong class="text-slate-700 dark:text-gray-300 font-medium">{{ docking.name }}</strong></span>
+                                        <span>{{ 'port'|trans }}: <strong class="text-slate-700 dark:text-gray-300 font-medium">{{ docking.name }}</strong></span>
                                         <span>&bull;</span>
                                         <span id="{{ docking.idApi }}-docking"></span>
                                     </div>
@@ -74,16 +74,16 @@
                             <!-- Action button Link -->
                             <a href="{{ path('launch', {'slug' : docking.spaceCraft.launch.slug, 'idApi': docking.spaceCraft.launch.idApi}) }}"
                                class="inline-flex items-center text-xs font-bold text-slate-600 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition-colors bg-slate-100 hover:bg-slate-200 dark:bg-gray-900 dark:hover:bg-gray-800/80 border border-slate-200 dark:border-gray-800 px-3.5 py-2 rounded-xl">
-                                <span>Launch Info</span>
+                                <span>{{ 'launchInfo'|trans }}</span>
                                 <i class="fas fa-arrow-right text-[10px] ml-1.5 opacity-70"></i>
                             </a>
                         </div>
                         
                         <script>
-                            document.getElementById("{{ docking.idApi }}-docking").innerText = "Docked: " + new Date("{{ docking.docking | date('c') }}").toLocaleDateString();
+                            document.getElementById("{{ docking.idApi }}-docking").innerText = "{{ 'docked'|trans }}: " + new Date("{{ docking.docking | date('c') }}").toLocaleDateString();
                         </script>
                     {% else %}
-                        <p class="text-sm text-slate-500 dark:text-gray-500 py-4">No vehicles are currently docked.</p>
+                        <p class="text-sm text-slate-500 dark:text-gray-500 py-4">{{ 'noVehiclesDocked'|trans }}</p>
                     {% endfor %}
                 </div>
             </div>
@@ -94,31 +94,31 @@
             <!-- Technical Metrics -->
             <div class="space-y-4">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
-                    Specifications
+                    {{ 'specifications'|trans }}
                 </h3>
                 <div class="divide-y divide-slate-100 dark:divide-gray-850 text-sm">
                     <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">Orbit</span>
+                        <span class="text-slate-500 dark:text-gray-400">{{ 'orbit'|trans }}</span>
                         <span class="font-bold text-slate-800 dark:text-white">{{ spaceStation.orbit }}</span>
                     </div>
                     <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">Mass</span>
-                        <span class="font-bold text-slate-800 dark:text-white font-mono">{{ spaceStation.mass }} Tons</span>
+                        <span class="text-slate-500 dark:text-gray-400">{{ 'mass'|trans }}</span>
+                        <span class="font-bold text-slate-800 dark:text-white font-mono">{{ spaceStation.mass }} {{ 'tons'|trans }}</span>
                     </div>
                     <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">Dimensions</span>
+                        <span class="text-slate-500 dark:text-gray-400">{{ 'dimensions'|trans }}</span>
                         <span class="font-bold text-slate-800 dark:text-white font-mono">{{ spaceStation.height }}m &times; {{ spaceStation.width }}m</span>
                     </div>
                     <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">Volume</span>
+                        <span class="text-slate-500 dark:text-gray-400">{{ 'volume'|trans }}</span>
                         <span class="font-bold text-slate-800 dark:text-white font-mono">{{ spaceStation.volume }} m&sup3;</span>
                     </div>
                     <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">Onboard Crew</span>
+                        <span class="text-slate-500 dark:text-gray-400">{{ 'onboardCrew'|trans }}</span>
                         <span class="font-bold text-slate-800 dark:text-white font-mono">{{ spaceStation.onboardCrew }} / 7</span>
                     </div>
                     <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">Founded</span>
+                        <span class="text-slate-500 dark:text-gray-400">{{ 'founded'|trans }}</span>
                         <span class="font-bold text-slate-800 dark:text-white font-mono">{{ spaceStation.founded | date('Y-m-d') }}</span>
                     </div>
                 </div>
@@ -127,7 +127,7 @@
             <!-- Partners -->
             <div class="space-y-4">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
-                    Partners
+                    {{ 'partners'|trans }}
                 </h3>
                 <div class="flex flex-wrap gap-2">
                     {% for owner in spaceStation.owners %}
@@ -145,7 +145,7 @@
             <!-- Crew Directory (Circular Minimalist Lists) -->
             <div class="space-y-4">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
-                    Active Crew
+                    {{ 'activeCrew'|trans }}
                 </h3>
                 <div class="space-y-4 max-h-[350px] overflow-y-auto pr-1">
                     {% for astronaut in spaceStation.crew %}
@@ -160,7 +160,7 @@
                             </div>
                         </a>
                     {% else %}
-                        <p class="text-xs text-slate-500 dark:text-gray-500">No astronauts currently onboard.</p>
+                        <p class="text-xs text-slate-500 dark:text-gray-500">{{ 'noAstronautsOnboard'|trans }}</p>
                     {% endfor %}
                 </div>
             </div>

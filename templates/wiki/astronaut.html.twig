@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% block title %}SeeISS - Astronaut: {{ astronaut.name }}{% endblock %}
+{% block title %}{{ 'titleAstronaut'|trans }} {{ astronaut.name }}{% endblock %}
 
 {% block body %}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 dark:text-gray-250 wiki-passage-container">
@@ -169,7 +169,7 @@
                     {% if astronaut.twitter %}
                         <a href="{{ astronaut.twitter }}" target="_blank" rel="noopener" 
                            class="inline-flex items-center space-x-2 bg-slate-50 hover:bg-[#1DA1F2]/10 dark:bg-gray-900 dark:hover:bg-[#1DA1F2]/10 border border-slate-200 dark:border-gray-800 px-3.5 py-2.5 rounded-xl transition-all text-xs font-semibold text-slate-700 dark:text-[#1DA1F2]">
-                            <i class="fab fa-twitter text-sm"></i>
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" class="text-sm" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
                             <span>{% trans %}followTwitter{% endtrans %}</span>
                         </a>
                     {% endif %}

@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% block title %}SeeISS - Agency: {{ agency.name }}{% endblock %}
+{% block title %}{{ 'titleAgency'|trans }} {{ agency.name }}{% endblock %}
 
 {% block body %}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 dark:text-gray-250 wiki-passage-container">
@@ -89,7 +89,7 @@
                                             <span class="text-emerald-600 dark:text-emerald-450"><i class="fas fa-check-circle mr-1 text-[10px]"></i>{{ launcher.successfulLaunches }} OK</span>
                                             <span class="text-red-650 dark:text-red-400"><i class="fas fa-times-circle mr-1 text-[10px]"></i>{{ launcher.failedLaunch }} KO</span>
                                             <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-450 text-[10px] border border-emerald-500/15">
-                                                Streak: {{ launcher.consecutiveSuccessfulLaunches }} OK
+                                                {{ 'streak'|trans }}: {{ launcher.consecutiveSuccessfulLaunches }} OK
                                             </span>
                                         </div>
                                     </div>
@@ -106,7 +106,7 @@
                                     {% if launcher.infoUrl %}
                                         <a href="{{ launcher.infoUrl }}" target="_blank" rel="noopener"
                                            class="inline-flex items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-                                            <span>Specs</span>
+                                            <span>{{ 'specs'|trans }}</span>
                                             <i class="fas fa-external-link-alt text-[9px] ml-1 opacity-70"></i>
                                         </a>
                                     {% endif %}
@@ -142,7 +142,7 @@
                                         </p>
                                         
                                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-gray-400 font-mono">
-                                            <span>Crew: <strong class="text-slate-700 dark:text-gray-300 font-bold"><i class="fas fa-users mr-1 opacity-70"></i>{{ spacecraft.crewCapacity ?: '0' }}</strong></span>
+                                            <span>{{ 'crewLabel'|trans }}: <strong class="text-slate-700 dark:text-gray-300 font-bold"><i class="fas fa-users mr-1 opacity-70"></i>{{ spacecraft.crewCapacity ?: '0' }}</strong></span>
                                             <span>&bull;</span>
                                             <span>{% trans %}length{% endtrans %}: <strong class="text-slate-700 dark:text-gray-300 font-bold">{{ spacecraft.height ? spacecraft.height ~ 'm' : 'N/A' }}</strong></span>
                                             <span>&bull;</span>

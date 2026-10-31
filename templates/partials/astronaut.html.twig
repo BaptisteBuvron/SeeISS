@@ -41,7 +41,7 @@
                 <div class="flex items-center space-x-2">
                     {% if astronaut.twitter %}
                         <a href="{{ astronaut.twitter }}" target="_blank" rel="noopener" class="text-slate-400 hover:text-[#1DA1F2] transition-colors" title="Twitter">
-                            <i class="fab fa-twitter text-sm"></i>
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" class="text-sm" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
                         </a>
                     {% endif %}
                     {% if astronaut.instagram %}
@@ -60,11 +60,11 @@
                     <a href="{{ path('agency', {'nameSlug' : astronaut.agency.name | slug | lower, 'idApi': astronaut.agency.idApi }) }}" 
                        class="text-[10px] font-bold px-2 py-1 rounded bg-slate-50 dark:bg-gray-800 text-slate-600 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-650 dark:hover:text-indigo-400 transition-all border border-slate-200/50 dark:border-gray-700/50" 
                        title="{{ astronaut.agency.name }}">
-                        Agency
+                        {{ 'agencyLabel'|trans }}
                     </a>
                     <a href="{{ path('astronaut', {'nameAstro' : astronaut.name | slug | lower ,'idApi': astronaut.idApi}) }}" 
                        class="text-[10px] font-bold px-2 py-1 rounded bg-indigo-650 hover:bg-indigo-500 text-white transition-all shadow-sm">
-                        Bio
+                        {{ 'bioLabel'|trans }}
                     </a>
                 </div>
             </div>

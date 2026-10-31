@@ -1,217 +1,43 @@
 {% extends 'base.html.twig' %}
-{% block title %}SeeISS - Visible ISS Passes{% endblock %}
+{% block title %}{{ 'titleHome'|trans }}{% endblock %}
 
 {% block body %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
     {# French Astronauts Section #}
     {% set frenchAstronautsData = get_french_astronauts() %}
-    <section class="rounded-2xl bg-white/80 dark:bg-gray-900/60 border border-slate-200/80 dark:border-gray-800/80 p-4 sm:p-6 md:p-8 transition-all">
+    <section class="rounded-2xl bg-white/80 dark:bg-gray-900/60 border border-slate-200/80 dark:border-gray-800/80 p-4 sm:p-6">
 
-        <!-- Header / Mobile Toggle Bar -->
         <div class="flex items-center justify-between gap-3 cursor-pointer md:cursor-default" id="astronauts-header-toggle">
-            <div class="space-y-1">
-                <div class="flex items-center space-x-2">
-                    <span class="inline-flex items-center space-x-1.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wide uppercase border border-indigo-200/80 dark:border-indigo-800/80">
-                        {{ 'frenchAstronautsBadge'|trans }}
-                    </span>
-                    <span class="text-xs text-slate-400 dark:text-gray-500 font-medium md:hidden">• 3 astronautes</span>
-                </div>
-                <h2 class="text-base sm:text-xl md:text-2xl lg:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-                    {{ 'frenchAstronautsTitle'|trans }}
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-gray-400 font-medium max-w-3xl hidden md:block">
-                    {{ 'frenchAstronautsSubtitle'|trans }}
-                </p>
-            </div>
-
-            <!-- Desktop Wave Tip -->
-            <div class="hidden md:inline-flex items-center space-x-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200/60 dark:border-indigo-800/60 px-3.5 py-2 rounded-xl shrink-0 self-start md:self-auto">
-                <i class="fas fa-hand-sparkles text-sm text-indigo-500"></i>
-                <span>{{ 'frenchAstronautsWaveTip'|trans }}</span>
-            </div>
-
-            <!-- Mobile Accordion Toggle Button (Low prominence on mobile) -->
-            <button type="button" 
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
+                {{ 'frenchAstronautsTitle'|trans }}
+            </h2>
+            <button type="button"
                     id="astronauts-toggle-btn"
-                    class="md:hidden inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 focus:bg-slate-200 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:bg-gray-700 text-slate-700 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white text-xs font-semibold border border-slate-200 dark:border-gray-700 transition-all shrink-0 focus:outline-none">
+                    class="md:hidden inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-gray-300 text-xs font-medium border border-slate-200 dark:border-gray-700 focus:outline-none">
                 <span id="astronauts-toggle-text">{{ 'show'|trans }}</span>
                 <i id="astronauts-toggle-icon" class="fas fa-chevron-down text-[10px] transition-transform duration-200"></i>
             </button>
         </div>
 
-        <!-- Collapsible Content: hidden on mobile by default, always visible on md+ -->
-        <div id="astronauts-content" class="hidden md:block pt-5 border-t border-slate-200/70 dark:border-gray-800/80 mt-4 md:mt-5 space-y-4">
-            <p class="text-xs text-slate-600 dark:text-gray-400 font-medium md:hidden">
-                {{ 'frenchAstronautsSubtitle'|trans }}
-            </p>
-
-            {# 3 Cards: horizontal swipeable snap on mobile, 3-col grid on desktop #}
-            <div class="flex overflow-x-auto gap-4 pb-2 snap-x md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
-                {# Card 1: Sophie Adenot (Returned from ISS) #}
-                {% for astro in frenchAstronautsData.returned %}
-                    <div class="min-w-[260px] max-w-[280px] snap-center shrink-0 md:min-w-0 md:max-w-none md:shrink rounded-2xl bg-white dark:bg-gray-900/90 border border-blue-300/60 dark:border-blue-700/50 p-5 flex flex-col justify-between hover:border-blue-400 transition-colors">
-                        <div class="space-y-4 text-center">
-                            <div class="flex justify-center">
-                                <span class="inline-flex items-center space-x-1.5 text-[11px] font-bold text-blue-700 dark:text-blue-300 bg-blue-100/90 dark:bg-blue-950/70 border border-blue-300/90 dark:border-blue-700/70 px-3 py-1 rounded-full uppercase tracking-wider">
-                                    <i class="fas fa-globe-americas text-[10px]"></i>
-                                    <span>{{ 'statusReturned'|trans }}</span>
-                                </span>
+        <div id="astronauts-content" class="hidden md:block pt-4 mt-4 border-t border-slate-200/70 dark:border-gray-800/80">
+            <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {% for astro in frenchAstronautsData.all %}
+                    <li>
+                        <a href="{{ path('astronaut', {'nameAstro': astro.name | slug | lower, 'idApi': astro.idApi}) }}"
+                           class="flex items-center gap-3 rounded-xl p-3 border border-slate-200 dark:border-gray-800 hover:border-slate-300 dark:hover:border-gray-700 hover:bg-slate-50 dark:hover:bg-gray-900 transition-colors">
+                            <img src="{{ astro.profileImageThumbnail ?: astro.profileImg ?: asset('images/astronaut.svg') }}"
+                                 alt="{{ astro.name }}"
+                                 class="w-14 h-14 rounded-lg object-cover shrink-0"
+                                 loading="lazy" />
+                            <div class="min-w-0">
+                                <p class="font-semibold text-slate-900 dark:text-white truncate">{{ astro.name }}</p>
+                                <p class="text-xs text-slate-500 dark:text-gray-400 truncate">{{ astro.role ?: '' }}</p>
                             </div>
-
-                            <div class="relative w-24 h-24 mx-auto">
-                                <img src="{{ astro.profileImageThumbnail ?: astro.profileImg ?: asset('images/astronaut.svg') }}" 
-                                     alt="{{ astro.name }}" 
-                                     class="w-24 h-24 rounded-2xl object-cover ring-2 ring-blue-500/20" 
-                                     loading="lazy" />
-                            </div>
-
-                            <div class="space-y-1">
-                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                                    {{ astro.name }}
-                                </h3>
-                                <p class="text-xs font-semibold text-blue-700 dark:text-blue-400">
-                                    {{ astro.role ?: 'sophieAdenotRole'|trans }}
-                                </p>
-                                <p class="text-xs text-slate-500 dark:text-gray-400 leading-relaxed pt-1">
-                                    {{ 'sophieAdenotDesc'|trans }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-gray-800">
-                            <a href="{{ path('astronaut', {'nameAstro': astro.name | slug | lower, 'idApi': astro.idApi}) }}" 
-                               class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-colors">
-                                <span>{{ 'viewProfile'|trans }}</span>
-                                <i class="fas fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
+                        </a>
+                    </li>
                 {% endfor %}
-
-                {# Also show any astronaut currently in ISS #}
-                {% for astro in frenchAstronautsData.in_iss %}
-                    <div class="min-w-[260px] max-w-[280px] snap-center shrink-0 md:min-w-0 md:max-w-none md:shrink rounded-2xl bg-white dark:bg-gray-900/90 border border-emerald-500/50 p-5 flex flex-col justify-between hover:border-emerald-500 transition-colors">
-                        <div class="space-y-4 text-center">
-                            <div class="flex justify-center">
-                                <span class="inline-flex items-center space-x-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/90 dark:bg-emerald-950/70 border border-emerald-300/90 dark:border-emerald-700/70 px-3 py-1 rounded-full uppercase tracking-wider">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    <span>{{ 'statusInIss'|trans }}</span>
-                                </span>
-                            </div>
-
-                            <div class="relative w-24 h-24 mx-auto">
-                                <img src="{{ astro.profileImageThumbnail ?: astro.profileImg ?: asset('images/astronaut.svg') }}" 
-                                     alt="{{ astro.name }}" 
-                                     class="w-24 h-24 rounded-2xl object-cover ring-2 ring-emerald-500/20" 
-                                     loading="lazy" />
-                            </div>
-
-                            <div class="space-y-1">
-                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                                    {{ astro.name }}
-                                </h3>
-                                <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                                    {{ astro.role ?: 'sophieAdenotRole'|trans }}
-                                </p>
-                                <p class="text-xs text-slate-500 dark:text-gray-400 leading-relaxed pt-1">
-                                    {{ 'sophieAdenotDesc'|trans }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-gray-800">
-                            <a href="{{ path('astronaut', {'nameAstro': astro.name | slug | lower, 'idApi': astro.idApi}) }}" 
-                               class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-colors">
-                                <span>{{ 'viewProfile'|trans }}</span>
-                                <i class="fas fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
-                {% endfor %}
-
-                {# Card 2: Arnaud Prost (Planned for 2027) #}
-                {% for astro in frenchAstronautsData.planned %}
-                    <div class="min-w-[260px] max-w-[280px] snap-center shrink-0 md:min-w-0 md:max-w-none md:shrink rounded-2xl bg-white dark:bg-gray-900/90 border border-amber-400/50 dark:border-amber-500/40 p-5 flex flex-col justify-between hover:border-amber-500 transition-colors">
-                        <div class="space-y-4 text-center">
-                            <div class="flex justify-center">
-                                <span class="inline-flex items-center space-x-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-300 bg-amber-100/90 dark:bg-amber-950/70 border border-amber-300/90 dark:border-amber-700/70 px-3 py-1 rounded-full uppercase tracking-wider">
-                                    <i class="fas fa-rocket text-[10px]"></i>
-                                    <span>{{ 'statusPlanned'|trans }}</span>
-                                </span>
-                            </div>
-
-                            <div class="relative w-24 h-24 mx-auto">
-                                <img src="{{ astro.profileImageThumbnail ?: astro.profileImg ?: asset('images/astronaut.svg') }}" 
-                                     alt="{{ astro.name }}" 
-                                     class="w-24 h-24 rounded-2xl object-cover ring-2 ring-amber-500/20" 
-                                     loading="lazy" />
-                            </div>
-
-                            <div class="space-y-1">
-                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                                    {{ astro.name }}
-                                </h3>
-                                <p class="text-xs font-semibold text-amber-700 dark:text-amber-400">
-                                    {{ astro.role ?: 'arnaudProstRole'|trans }}
-                                </p>
-                                <p class="text-xs text-slate-500 dark:text-gray-400 leading-relaxed pt-1">
-                                    {{ 'arnaudProstDesc'|trans }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-gray-800">
-                            <a href="{{ path('astronaut', {'nameAstro': astro.name | slug | lower, 'idApi': astro.idApi}) }}" 
-                               class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-colors">
-                                <span>{{ 'viewProfile'|trans }}</span>
-                                <i class="fas fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
-                {% endfor %}
-
-                {# Card 3: Thomas Pesquet (ISS Veteran) #}
-                {% for astro in frenchAstronautsData.veterans %}
-                    <div class="min-w-[260px] max-w-[280px] snap-center shrink-0 md:min-w-0 md:max-w-none md:shrink rounded-2xl bg-white dark:bg-gray-900/90 border border-indigo-300/60 dark:border-indigo-700/50 p-5 flex flex-col justify-between hover:border-indigo-400 transition-colors">
-                        <div class="space-y-4 text-center">
-                            <div class="flex justify-center">
-                                <span class="inline-flex items-center space-x-1.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-100/90 dark:bg-indigo-950/70 border border-indigo-300/90 dark:border-indigo-700/70 px-3 py-1 rounded-full uppercase tracking-wider">
-                                    <i class="fas fa-medal text-[10px]"></i>
-                                    <span>{{ 'statusVeteran'|trans }}</span>
-                                </span>
-                            </div>
-
-                            <div class="relative w-24 h-24 mx-auto">
-                                <img src="{{ astro.profileImageThumbnail ?: astro.profileImg ?: asset('images/astronaut.svg') }}" 
-                                     alt="{{ astro.name }}" 
-                                     class="w-24 h-24 rounded-2xl object-cover ring-2 ring-indigo-500/20" 
-                                     loading="lazy" />
-                            </div>
-
-                            <div class="space-y-1">
-                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                                    {{ astro.name }}
-                                </h3>
-                                <p class="text-xs font-semibold text-indigo-700 dark:text-indigo-400">
-                                    {{ astro.role ?: 'thomasPesquetRole'|trans }}
-                                </p>
-                                <p class="text-xs text-slate-500 dark:text-gray-400 leading-relaxed pt-1">
-                                    {{ 'thomasPesquetDesc'|trans }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-gray-800">
-                            <a href="{{ path('astronaut', {'nameAstro': astro.name | slug | lower, 'idApi': astro.idApi}) }}" 
-                               class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-colors">
-                                <span>{{ 'viewProfile'|trans }}</span>
-                                <i class="fas fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
+            </ul>
         </div>
     </section>
 
@@ -311,7 +137,7 @@
                                 <span>{{ 'featuredNextPass'|trans }}</span>
                             </div>
                             <span class="text-xs font-semibold text-slate-500 dark:text-gray-400">
-                                {{ nextPassDate }}
+                                {% if info.city %}<i class="fas fa-map-marker-alt mr-1 text-indigo-500"></i>{{ info.city|split(",")|first|trim }} · {% endif %}{{ nextPassDate }}
                             </span>
                         </div>
 
@@ -452,7 +278,7 @@
                                                 </td>
                                                 <td class="py-3.5 px-4 text-slate-700 dark:text-gray-300">
                                                     {{ value.dateMax }}
-                                                    <span class="block text-xs text-slate-500 dark:text-gray-500 mt-0.5">{{ value.azMaxDirection }} ({{ value.azMaxDegres }}&deg;) &bull; Max El: {{ value.maxEl | round }}&deg;</span>
+                                                    <span class="block text-xs text-slate-500 dark:text-gray-500 mt-0.5">{{ value.azMaxDirection }} ({{ value.azMaxDegres }}&deg;) &bull; {{ 'maxElShort'|trans }}: {{ value.maxEl | round }}&deg;</span>
                                                 </td>
                                                 <td class="py-3.5 px-4 text-slate-700 dark:text-gray-300">
                                                     {{ value.dateEnd }}
@@ -730,13 +556,13 @@
                                 document.getElementById('name').value = data[0].display_name;
                                 form.submit();
                             } else {
-                                alert("City not found.");
+                                alert("{{ 'cityNotFound'|trans|e('js') }}");
                                 submitButton.disabled = false;
                                 submitButton.innerText = "{% trans %}send{% endtrans %}";
                             }
                         })
                         .catch(() => {
-                            alert("API Error, please try again.");
+                            alert("{{ 'apiError'|trans|e('js') }}");
                             submitButton.disabled = false;
                             submitButton.innerText = "{% trans %}send{% endtrans %}";
                         });
@@ -774,7 +600,7 @@
                                     });
                             },
                             () => {
-                                alert("Failed to retrieve location.");
+                                alert("{{ 'locationFailed'|trans|e('js') }}");
                                 gpsBtn.disabled = false;
                                 gpsBtn.innerHTML = '<i class="fas fa-map-marker-alt"></i> <span class="hidden sm:inline">GPS</span>';
                             }
@@ -794,24 +620,11 @@
             });
             L.marker([{{ info.lat }}, {{ info.lon }}], {icon: homeIcon}).addTo(map);
 
-            const isDarkTheme = () => document.documentElement.classList.contains('dark');
-            const getTileUrl = () => {
-                return isDarkTheme() 
-                    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-                    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-            };
-
-            var tileLayer = L.tileLayer(getTileUrl(), {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-                subdomains: 'abcd',
-                maxZoom: 20
+            // OpenStreetMap tiles (no API key). Dark theme is applied via a CSS filter (see app.css).
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 19
             }).addTo(map);
-
-            // Listen for theme changes dynamically
-            const observer = new MutationObserver(() => {
-                tileLayer.setUrl(getTileUrl());
-            });
-            observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
             // Modal Handlers
             const modal = document.getElementById('modalMap');
@@ -835,7 +648,7 @@
                 document.getElementById('modal-end-az').textContent = `${passes['azEndDirection']} (${passes['azEndDegres']}°)`;
                 
                 document.getElementById('modal-mag').textContent = passes['magnitude'];
-                document.getElementById('modal-duration').textContent = `${passes['duration']} seconds`;
+                document.getElementById('modal-duration').textContent = `${passes['duration']} {{ 'secondsLabel'|trans|e('js') }}`;
 
                 // Add Polyline
                 if (polyline) map.removeLayer(polyline);
@@ -994,6 +807,13 @@
 
             closeCalBtns.forEach(btn => {
                 btn.addEventListener('click', closeCalModal);
+            });
+
+            // Close open modals with the Escape key
+            document.addEventListener("keydown", (e) => {
+                if (e.key !== "Escape") return;
+                if (!modal.classList.contains("pointer-events-none")) closeModal();
+                if (!calModal.classList.contains("pointer-events-none")) closeCalModal();
             });
 
             if (calModal) {

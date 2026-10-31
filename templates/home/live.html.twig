@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}SeeISS - Live ISS Tracker{% endblock %}
+{% block title %}{{ 'titleLive'|trans }}{% endblock %}
 
 {% block body %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -17,14 +17,14 @@
                         </span>
                         <span>{% trans %}positionIss{% endtrans %}</span>
                     </h2>
-                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Real-time coordinates and trajectory of the space station</p>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">{{ 'realtimeCoords'|trans }}</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs">
                     <span class="px-2.5 py-1 rounded bg-red-500/10 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-500/20 font-semibold tracking-wide">
-                        ● Past Orbit (45m)
+                        {{ 'pastOrbit'|trans }}
                     </span>
                     <span class="px-2.5 py-1 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20 font-semibold tracking-wide">
-                        ● Future Orbit (90m)
+                        {{ 'futureOrbit'|trans }}
                     </span>
                 </div>
             </div>
@@ -32,19 +32,19 @@
             <!-- Stats HUD Grid -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div class="bg-slate-50 dark:bg-gray-950/40 p-4 rounded-xl border border-slate-200 dark:border-gray-800/50">
-                    <span class="block text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1">Latitude</span>
+                    <span class="block text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1">{{ 'latitude'|trans }}</span>
                     <span id="hud-lat" class="text-xl font-bold text-slate-800 dark:text-white font-mono">--</span>
                 </div>
                 <div class="bg-slate-50 dark:bg-gray-950/40 p-4 rounded-xl border border-slate-200 dark:border-gray-800/50">
-                    <span class="block text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1">Longitude</span>
+                    <span class="block text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1">{{ 'longitude'|trans }}</span>
                     <span id="hud-lon" class="text-xl font-bold text-slate-800 dark:text-white font-mono">--</span>
                 </div>
                 <div class="bg-slate-50 dark:bg-gray-950/40 p-4 rounded-xl border border-slate-200 dark:border-gray-800/50">
-                    <span class="block text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1">Altitude</span>
+                    <span class="block text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1">{{ 'altitude'|trans }}</span>
                     <span class="text-xl font-bold text-slate-800 dark:text-white font-mono">~420 km</span>
                 </div>
                 <div class="bg-slate-50 dark:bg-gray-950/40 p-4 rounded-xl border border-slate-200 dark:border-gray-800/50">
-                    <span class="block text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1">Velocity</span>
+                    <span class="block text-xs font-semibold text-slate-500 dark:text-gray-400 mb-1">{{ 'velocity'|trans }}</span>
                     <span class="text-xl font-bold text-slate-800 dark:text-white font-mono">~27,600 km/h</span>
                 </div>
             </div>
@@ -76,7 +76,7 @@
             <!-- Context Info Card -->
             <div class="lg:col-span-4 bg-slate-100/60 dark:bg-gray-900/30 border border-slate-200 dark:border-gray-800/40 rounded-2xl p-6 text-sm text-slate-650 dark:text-gray-350 space-y-4 leading-relaxed">
                 <h3 class="font-semibold text-indigo-650 dark:text-indigo-400 text-sm">
-                    Live Video Info
+                    {{ 'liveVideoInfo'|trans }}
                 </h3>
                 <p class="text-sm text-slate-600 dark:text-gray-400">
                     {% trans %}messageRealTime{% endtrans %}
@@ -87,7 +87,7 @@
                 
                 <div class="pt-2 border-t border-slate-200 dark:border-gray-850">
                     <figcaption class="text-xs text-slate-450 dark:text-gray-500">
-                        Provided by <a href="https://www.nasa.gov/multimedia/nasatv/iss_ustream.html" target="_blank" class="text-indigo-600 dark:text-indigo-400 hover:underline">NASA</a>
+                        {{ 'providedBy'|trans }} <a href="https://www.nasa.gov/multimedia/nasatv/iss_ustream.html" target="_blank" class="text-indigo-600 dark:text-indigo-400 hover:underline">NASA</a>
                     </figcaption>
                 </div>
             </div>
@@ -121,23 +121,11 @@
                 'maxZoom': 10
             }).setView([currentPoint.lat, currentPoint.lon], 3);
 
-            const isDarkTheme = () => document.documentElement.classList.contains('dark');
-            const getTileUrl = () => {
-                return isDarkTheme() 
-                    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-                    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-            };
-
-            let tileLayer = L.tileLayer(getTileUrl(), {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-                subdomains: 'abcd'
+            // OpenStreetMap tiles (no API key). Dark theme is applied via a CSS filter (see app.css).
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 19
             }).addTo(map);
-
-            // Listen for theme changes dynamically
-            const observer = new MutationObserver(() => {
-                tileLayer.setUrl(getTileUrl());
-            });
-            observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
             // Add Day/Night Terminator
             L.terminator().addTo(map);

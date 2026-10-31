@@ -125,7 +125,7 @@
                         <div style="display:flex;align-items:center;gap:2px;background:rgba(15,23,42,0.96);backdrop-filter:blur(12px);border:1px solid rgba(100,116,139,0.3);border-radius:14px;padding:4px 6px;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
                             <button data-share="x" style="all:unset;cursor:pointer;padding:7px 8px;border-radius:8px;color:#94a3b8;display:flex;align-items:center;" title="X (Twitter)"
                                     onmouseover="this.style.background='rgba(255,255,255,0.1)';this.style.color='#fff'" onmouseout="this.style.background='';this.style.color='#94a3b8'">
-                                <i class="fab fa-twitter" style="font-size:14px"></i>
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
                             </button>
                             <button data-share="whatsapp" style="all:unset;cursor:pointer;padding:7px 8px;border-radius:8px;color:#94a3b8;display:flex;align-items:center;" title="WhatsApp"
                                     onmouseover="this.style.background='rgba(255,255,255,0.1)';this.style.color='#25D366'" onmouseout="this.style.background='';this.style.color='#94a3b8'">
@@ -136,12 +136,12 @@
                                 <i class="fab fa-facebook-f" style="font-size:14px"></i>
                             </button>
                             <div style="width:1px;height:18px;background:rgba(100,116,139,0.35);margin:0 2px;"></div>
-                            <button data-share="copy" style="all:unset;cursor:pointer;padding:7px 8px;border-radius:8px;color:#94a3b8;display:flex;align-items:center;" title="Copy link"
+                            <button data-share="copy" style="all:unset;cursor:pointer;padding:7px 8px;border-radius:8px;color:#94a3b8;display:flex;align-items:center;" title="{{ 'copyLink'|trans }}"
                                     onmouseover="this.style.background='rgba(255,255,255,0.1)';this.style.color='#818cf8'" onmouseout="this.style.background='';this.style.color='#94a3b8'">
                                 <i class="fas fa-link" style="font-size:12px"></i>
                             </button>
                             ${navigator.share ? `
-                            <button data-share="native" style="all:unset;cursor:pointer;padding:7px 8px;border-radius:8px;color:#94a3b8;display:flex;align-items:center;" title="Share..."
+                            <button data-share="native" style="all:unset;cursor:pointer;padding:7px 8px;border-radius:8px;color:#94a3b8;display:flex;align-items:center;" title="{{ 'shareMore'|trans }}"
                                     onmouseover="this.style.background='rgba(255,255,255,0.1)';this.style.color='#fff'" onmouseout="this.style.background='';this.style.color='#94a3b8'">
                                 <i class="fas fa-share-alt" style="font-size:12px"></i>
                             </button>` : ''}
@@ -164,7 +164,7 @@
 
                         switch (action) {
                             case 'x':
-                                window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('"' + quote + '" ' + shareUrl)}`, '_blank', 'noopener');
+                                window.open(`https://x.com/intent/tweet?text=${encodeURIComponent('"' + quote + '" ' + shareUrl)}`, '_blank', 'noopener');
                                 break;
                             case 'whatsapp':
                                 window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent('"' + quote + '"\n\n' + shareUrl)}`, '_blank', 'noopener');
@@ -174,7 +174,7 @@
                                 break;
                             case 'copy':
                                 navigator.clipboard.writeText(shareUrl).then(() => {
-                                    showToast('Link copied!');
+                                    showToast('{{ 'linkCopied'|trans|e('js') }}');
                                 }).catch(() => {
                                     // Fallback
                                     const ta = document.createElement('textarea');
@@ -184,7 +184,7 @@
                                     ta.select();
                                     document.execCommand('copy');
                                     ta.remove();
-                                    showToast('Link copied!');
+                                    showToast('{{ 'linkCopied'|trans|e('js') }}');
                                 });
                                 break;
                             case 'native':
