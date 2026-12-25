@@ -16,6 +16,12 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class WikiController extends AbstractController
 {
+    #[Route('/explore', name: 'explore')]
+    public function explore(): Response
+    {
+        return $this->render('wiki/explore.html.twig');
+    }
+
     #[Route('/spacestation/{idApi}', name: 'spacestation')]
     public function spaceStation(SpaceStation $spaceStation): Response
     {

@@ -1,0 +1,157 @@
+# French versions of the texts that come from the space database (The Space Devs), in English there.
+# Short labels: the English label is the key. Long texts: the key is "text." and the md5 of the English
+# text with its spaces collapsed (see WikiTranslator); if the source changes, its key changes too.
+
+"International Space Station": "Station spatiale internationale"
+"Canadian Space Agency": "Agence spatiale canadienne"
+"European Space Agency": "Agence spatiale européenne"
+"Japan Aerospace Exploration Agency": "Agence d'exploration aérospatiale japonaise"
+"National Aeronautics and Space Administration": "NASA, agence spatiale américaine"
+"Russian Federal Space Agency (ROSCOSMOS)": "Agence spatiale russe (Roscosmos)"
+"Progress Rocket Space Center": "Centre spatial de fusées Progress"
+"Active": "En activité"
+"Inactive": "Inactif"
+"Retired": "À la retraite"
+"Lost In Flight": "Décès en vol"
+"Lost In Training": "Décès à l'entraînement"
+"Died While In Active Service": "Décès en service"
+"Deceased": "Décès"
+"Dismissed": "Fin de contrat"
+"Resigned during Training": "Départ pendant l'entraînement"
+"In-Training": "En formation"
+"Single Use": "Usage unique"
+"Destroyed": "Détruit"
+"Decommissioned": "Hors service"
+"Unknown": "Inconnu"
+"Launch Successful": "Lancement réussi"
+"Launch Failure": "Échec du lancement"
+"Launch was a Partial Failure": "Échec partiel du lancement"
+"Go for Launch": "Prêt au lancement"
+"To Be Confirmed": "Date à confirmer"
+"To Be Determined": "Date à déterminer"
+"On Hold": "En attente"
+"Launch in Flight": "Vol en cours"
+"Payload Deployed": "Charge utile déployée"
+"Government": "Agence publique"
+"Commercial": "Entreprise privée"
+"Multinational": "Organisation internationale"
+"Private": "Organisation privée"
+"Educational": "Établissement de recherche"
+"Low Earth Orbit": "Orbite terrestre basse"
+"Flight Engineer": "Ingénieur(e) de vol"
+"Commander": "Commandant(e)"
+"Pilot": "Pilote"
+"Mission Specialist": "Spécialiste de mission"
+"Spaceflight Participant": "Participant(e) au vol"
+"Payload Specialist": "Spécialiste de charge utile"
+"President": "Présidence"
+"Director General": "Direction générale"
+"Administrator": "Direction"
+"CEO": "Direction générale"
+"Director": "Direction"
+"Crew Flights to ISS or Low Earth Orbit": "Vols habités vers l'ISS ou l'orbite basse"
+"ISS Logistics, ISS Orbit Raising": "Ravitaillement de l'ISS et rehaussement de son orbite"
+"Cargo Earth Orbit Logistics": "Transport de fret en orbite terrestre"
+"Manned and Cargo ISS Logistics, Lifeboat": "Transport d'équipages et de fret vers l'ISS, vaisseau de secours"
+"side.zenith": "côté espace"
+"side.nadir": "côté Terre"
+"side.aft": "à l'arrière"
+"side.forward": "à l'avant"
+"side.port": "à bâbord"
+"side.starboard": "à tribord"
+"American": "américaine"
+"Russian": "russe"
+"Canadian": "canadienne"
+"Japanese": "japonaise"
+"French": "française"
+"Italian": "italienne"
+"German": "allemande"
+"British": "britannique"
+"Spanish": "espagnole"
+"Danish": "danoise"
+"Dutch": "néerlandaise"
+"Belgian": "belge"
+"Swedish": "suédoise"
+"Norwegian": "norvégienne"
+"Swiss": "suisse"
+"Polish": "polonaise"
+"Hungarian": "hongroise"
+"Czech": "tchèque"
+"Indian": "indienne"
+"Emirati": "émirienne"
+"Saudi": "saoudienne"
+"Turkish": "turque"
+"Israeli": "israélienne"
+"Brazilian": "brésilienne"
+"Ukrainian": "ukrainienne"
+"Belarusian": "biélorusse"
+"Kazakh": "kazakhe"
+"Kazakhstani": "kazakhe"
+"South Korean": "sud-coréenne"
+"Malaysian": "malaisienne"
+"South African": "sud-africaine"
+"Austrian": "autrichienne"
+"Australian": "australienne"
+"Chinese": "chinoise"
+
+# International Space Station
+text.c6b167ea41d9d0b18bda1ec3f9da7302: "La Station spatiale internationale (ISS) est un satellite artificiel habité, en orbite basse autour de la Terre. Son premier élément a été lancé en 1998 et ses premiers occupants de longue durée sont arrivés en novembre 2000. Elle est habitée sans interruption depuis. Un module gonflable expérimental a été ajouté en 2016, puis le module russe Nauka en 2021. La station devrait fonctionner jusqu'en 2030.\n\nL'ISS est le plus grand objet construit par l'être humain en orbite basse, et on peut souvent la voir à l'œil nu depuis la Terre. Elle se compose de modules d'habitation pressurisés, de poutres, de panneaux solaires, de radiateurs, de ports d'amarrage, d'équipements d'expériences et de bras robotisés. Ses éléments ont été lancés par des fusées russes Proton et Soyouz et par les navettes spatiales américaines."
+
+# Canadian Space Agency
+text.a95c794fc91b133d39e10f80045a54ac: "L'Agence spatiale canadienne a été créée par la Loi sur l'Agence spatiale canadienne, qui a reçu la sanction royale le 10 mai 1990.\n\nElle administre le programme spatial du Canada. Le pays apporte sa technologie, son expertise et son personnel à l'effort spatial mondial, notamment avec l'ESA et la NASA. Outre ses astronautes et ses satellites, ses contributions les plus connues sont le bras robotisé Canadarm de la navette spatiale et le Canadarm2 de la Station spatiale internationale."
+
+# European Space Agency
+text.aaa1d38bc68e9c320663a3b03b4415bd: "L'Agence spatiale européenne (ESA) est une organisation intergouvernementale de 23 États membres. Fondée en 1975, elle a son siège à Paris et emploie environ 2 000 personnes dans le monde.\n\nSon programme comprend les vols habités, principalement grâce à sa participation à la Station spatiale internationale, l'exploration de la Lune et des autres planètes par des missions automatiques, l'observation de la Terre, la science et les télécommunications, la conception de lanceurs, ainsi que l'exploitation d'un grand port spatial, le Centre spatial guyanais, à Kourou."
+
+# Japan Aerospace Exploration Agency
+text.8e38593775d0b65dcfa906de33ca04c1: "L'Agence d'exploration aérospatiale japonaise (JAXA) est l'agence aérospatiale nationale du Japon. Elle est née le 1er octobre 2003 de la fusion de trois organismes jusque-là indépendants. Elle est chargée de la recherche, du développement technologique et du lancement de satellites, et participe à des missions plus ambitieuses, comme l'exploration d'astéroïdes et, peut-être, l'exploration humaine de la Lune. Elle lance ses fusées Epsilon depuis le centre spatial d'Uchinoura et ses fusées H-II depuis celui de Tanegashima."
+
+# National Aeronautics and Space Administration
+text.3bf3a1ecda026f4e970e78d73fd4894f: "La NASA est une agence indépendante du gouvernement fédéral des États-Unis. Elle est responsable du programme spatial civil ainsi que de la recherche aéronautique et aérospatiale. Elle possède de nombreuses installations de lancement, dont la plupart ne sont plus en activité. Son principal pas de tir est le LC-39B, au centre spatial Kennedy, en Floride."
+
+# Russian Federal Space Agency (ROSCOSMOS)
+text.fc0b71717d1953d20472394b844aa172: "La société d'État pour les activités spatiales Roscosmos est l'organisme public chargé du programme spatial et de la recherche aérospatiale de la Fédération de Russie. Les fusées Soyouz décollent de plusieurs sites : la Russie utilise ceux de Baïkonour, de Plessetsk et de Vostotchny. Arianespace en a également lancé depuis la Guyane."
+
+# SpaceX
+text.3c8dba4e392dfd76c063a5c98a3f108e: "Space Exploration Technologies Corp., plus connue sous le nom de SpaceX, est une entreprise américaine qui construit des fusées et des vaisseaux et assure des transports vers l'espace. Elle a été fondée en 2002 par l'entrepreneur Elon Musk pour réduire le coût des voyages spatiaux et permettre la colonisation de Mars.\n\nSpaceX utilise plusieurs pas de tir. Sur la côte est des États-Unis : le SLC-40 de Cap Canaveral et l'historique LC-39A du centre spatial Kennedy. En Californie : le SLC-4E de la base de Vandenberg, surtout pour les orbites polaires. Un autre site se trouve à Boca Chica, au Texas."
+
+# Progress Rocket Space Center
+text.9d36c05d220ac62926b77081631dc477: "Le Centre spatial de fusées Progress, autrefois appelé TsSKB-Progress, est une entreprise russe de recherche spatiale et aérospatiale, connue pour ses lanceurs et ses satellites. C'est elle qui fabrique les fusées Soyouz."
+
+# Northrop Grumman Space Systems
+text.6c9b23cbab9467e4b786457867f73c61: "Northrop Grumman Space Systems conçoit, construit et livre des systèmes pour l'espace, la défense et l'aviation à des clients du monde entier. L'entreprise a racheté Orbital ATK en 2018, avec ses lanceurs et ses missions en cours."
+
+# Jessica Watkins
+text.66bb97c9906f34de8fb4ec4f3edf5393: "Jessica Andrea Watkins, de nationalité américaine, est géologue et astronaute de la NASA, promotion 2017, après avoir joué au rugby au niveau international."
+
+# Joshua Kutryk
+text.1455ec556019b11aa52f58a32f74e6bb: "Joshua Kutryk, lieutenant-colonel de l'Aviation royale canadienne, est originaire de Beauvallon, en Alberta. Il est titulaire d'une licence en génie mécanique et de masters en études spatiales, en ingénierie des essais en vol et en études de défense. Avant de rejoindre l'Agence spatiale canadienne, il était pilote d'essai et pilote de chasse à Cold Lake, en Alberta, où il dirigeait l'unité chargée des essais en vol opérationnels des avions de chasse canadiens."
+
+# Luke Delaney
+text.cb86655b2fdb19230d36d11c4514acf2: "Luke Delaney est un major à la retraite du Corps des Marines des États-Unis. Il a grandi à DeBary, en Floride. Il est diplômé en génie mécanique de l'université de Floride du Nord et titulaire d'un master en génie aérospatial de la Naval Postgraduate School.\n\nAviateur naval, il a participé à des exercices dans toute la région Asie-Pacifique et à des missions de combat lors de l'opération Enduring Freedom. Pilote d'essai, il a effectué de nombreux vols pour évaluer l'intégration de systèmes d'armes, et a formé d'autres pilotes d'essai. Il a ensuite été pilote de recherche au centre Langley de la NASA, à Hampton, en Virginie, pour des missions scientifiques aériennes. Il totalise plus de 3 700 heures de vol sur 48 modèles d'avions à réaction, d'avions à hélices et d'hélicoptères.\n\nSa date de naissance exacte n'est pas connue."
+
+# Sergey Teteryatnikov
+text.a71f7c4dea84757a6e4191e95251a50f: "Sergey Teteryatnikov est diplômé de l'Académie navale de Saint-Pétersbourg, en Russie, en 2011, comme ingénieur spécialisé dans les centrales de propulsion des navires. Avant sa sélection, il a occupé plusieurs postes d'ingénieur dans la marine, notamment à bord de sous-marins et en salle des machines. Il a rejoint en 2021 le corps des cosmonautes du centre d'entraînement Gagarine, et il est cosmonaute d'essai depuis 2023."
+
+# Pyotr Dubrov
+text.a202d5f57da0a5603e2b899849ad6526: "Pyotr Dubrov a été sélectionné comme cosmonaute par Roscosmos le 8 octobre 2012, dans un groupe de huit personnes.\n\nEn 2020, il a été affecté à l'équipage de réserve de Soyouz MS-17, comme doublure du cosmonaute russe Sergey Kud-Sverchkov, ingénieur de vol des expéditions 63 et 64 de l'ISS."
+
+# Anil Menon
+text.20919457cf21785af3d02e7bcf37b8a6: "Anil Menon est lieutenant-colonel de l'armée de l'air américaine, originaire de Minneapolis, dans le Minnesota. Il a été le premier médecin de vol de SpaceX : il a participé au lancement des premiers équipages de l'entreprise, lors de la mission Demo-2 de la NASA, et mis en place l'organisation médicale des missions suivantes. Auparavant, il était médecin de vol à la NASA pour plusieurs expéditions vers la Station spatiale internationale.\n\nIl exerce comme médecin urgentiste, avec une spécialisation en médecine aérospatiale et en milieu isolé. Il a porté secours aux victimes des séismes d'Haïti en 2010 et du Népal en 2015, ainsi que de l'accident du meeting aérien de Reno en 2011. Dans l'armée de l'air, il a été médecin de vol du 45th Space Wing et du 173rd Fighter Wing, avec plus de 100 sorties en avion de chasse F-15, et il a accompagné plus de 100 patients lors d'évacuations sanitaires aériennes.\n\nSa date de naissance exacte n'est pas connue."
+
+# Anna Kikina
+text.7f3553ef30a3df34e3dd3de127ff3e43: "Anna Yuryevna Kikina, de nationalité russe, a une formation en ingénierie et fait partie des cosmonautes d'essai depuis 2012. Sa place à bord de la mission Crew-5, lancée en octobre 2022, faisait partie d'un accord d'échange entre Roscosmos et la NASA : un membre du corps des cosmonautes russes volait sur un vaisseau américain, et un membre du corps des astronautes américains sur un Soyouz. C'était la première fois que la Russie envoyait quelqu'un à bord d'un Crew Dragon."
+
+# Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)
+text.f91703bb9af13601dfaafac804d7cd80: "C'est le vingt-quatrième vol du vaisseau Cygnus vers l'ISS dans le cadre du programme de ravitaillement CRS, et le treizième du contrat CRS-2. C'est aussi le vingtième vol de la version agrandie de Cygnus."
+
+country.CAN: "Canada"
+country.USA: "États-Unis"
+country.RUS: "Russie"
+country.JPN: "Japon"
+country.FRA: "France"
+country.CHN: "Chine"
+country.IND: "Inde"
+country.NZL: "Nouvelle-Zélande"
+country.ITA: "Italie"
+country.DEU: "Allemagne"

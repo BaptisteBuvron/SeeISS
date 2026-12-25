@@ -1,0 +1,16 @@
+country.CAN: "Canada"
+country.USA: "United States"
+country.RUS: "Russia"
+country.JPN: "Japan"
+country.FRA: "France"
+country.CHN: "China"
+country.IND: "India"
+country.NZL: "New Zealand"
+country.ITA: "Italy"
+country.DEU: "Germany"
+side.zenith: zenith
+side.nadir: nadir
+side.aft: aft
+side.forward: forward
+side.port: port
+side.starboard: starboard

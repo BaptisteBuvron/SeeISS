@@ -75,7 +75,11 @@ class SattelliteCalculation
 
         $sat = new PredictSat($tle);
         $now = PredictTime::get_current_daynum();
-        $results = $predict->get_passes($sat, $qth, $now, $maxdt);
+        // A point every five seconds: the page counts down to the moment the station appears
+        $predict->timeRes = 5;
+        $predict->numEntries = 1000;
+        // Start a little early, so that a pass already under way is found whole
+        $results = $predict->get_passes($sat, $qth, $now - 15 / 1440, $maxdt);
         $filtered = $predict->filterVisiblePasses($results);
 
         $format = 'H:i:s';
@@ -90,6 +94,10 @@ class SattelliteCalculation
         $totalPasses = array();
         $index = 0;
         foreach ($filtered as $pass) {
+            // Over for more than a minute and a half: the home page has finished showing it
+            if ($pass->visible_los < $now - 90 / 86400) {
+                continue;
+            }
 
 
             $date = PredictTime::daynum2readable($pass->visible_aos, $timeZone, $formatDate);
@@ -130,15 +138,34 @@ class SattelliteCalculation
 
             $detailsPasse = $pass->details;
             $coord = array();
-            foreach ($detailsPasse as $detail) {
-                $coord[] = new PasseDetails($detail->lat, $detail->lon);
+            // The line on the map needs fewer points
+            foreach ($detailsPasse as $i => $detail) {
+                if ($i % 6 === 0 || $i === count($detailsPasse) - 1) {
+                    $coord[] = new PasseDetails($detail->lat, $detail->lon);
+                }
             }
+
+            // Path across the observer's sky: [azimuth, elevation, visible to the naked eye, unix time]
+            $track = array_map(static fn($detail) => [
+                round($detail->az, 2),
+                round($detail->el, 2),
+                $detail->time >= $pass->visible_aos && $detail->time <= $pass->visible_los ? 1 : 0,
+                (int) round(PredictTime::daynum2unix($detail->time)),
+            ], $detailsPasse);
 
 
             $passeDisplay = new PasseDisplay($index, PredictTime::daynum2unix($pass->visible_aos), PredictTime::daynum2unix($pass->visible_tca), PredictTime::daynum2unix($pass->visible_los), $azStartDegres, $azMaxDegres, $azEndDegres, $azStartDirection, $azMaxDirection, $azEndDirection, $startEl, $maxEl, $endEl, $mag, $duration, $detailsPasse, $date, $dateStart, $dateMax, $dateEnd, $timeZone, $dateStartExact);
 
             if ($duration > 0) {
                 $totalPasses[] = [
+                    'index' => $index,
+                    'day' => $this->relativeDay(PredictTime::daynum2unix($pass->visible_aos), $timeZone),
+                    'zone' => $timeZone,
+                    'time' => substr($dateStart, 0, 5),
+                    'utcStart' => (int) PredictTime::daynum2unix($pass->visible_aos),
+                    'utcMax' => (int) PredictTime::daynum2unix($pass->visible_tca),
+                    'maxEl' => (int) round($pass->visible_max_el),
+                    'track' => $track,
                     'date' => $date,
                     'dateStart' => $dateStart,
                     'dateMax' => $dateMax,
@@ -166,6 +193,24 @@ class SattelliteCalculation
         ];
     }
 
+
+    /**
+     * Name the moment of a pass relative to the observer's own calendar day.
+     * Returns null when it is further away than tomorrow.
+     */
+    private function relativeDay(float $timestamp, string $timeZone): ?string
+    {
+        $zone = new \DateTimeZone($timeZone);
+        $date = (new DateTime('@' . (int) $timestamp))->setTimezone($zone);
+        $today = new DateTime('today', $zone);
+        $evening = (int) $date->format('G') >= 16;
+
+        return match ((int) $today->diff((clone $date)->setTime(0, 0))->format('%r%a')) {
+            0 => $evening ? 'tonight' : 'today',
+            1 => $evening ? 'tomorrowEvening' : 'tomorrow',
+            default => null,
+        };
+    }
 
     /**
      * @param float $lat
@@ -199,7 +244,9 @@ class SattelliteCalculation
             $predict->predict_calc($sat, $qth, $now);
             $latLon[$i] = [
                 'lat' => $sat->ssplat,
-                'lon' => $sat->ssplon
+                'lon' => $sat->ssplon,
+                'alt' => $sat->alt,
+                'velo' => $sat->velo
             ];
             $date->add($interval);
         }

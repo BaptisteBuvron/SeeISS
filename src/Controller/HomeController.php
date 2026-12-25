@@ -47,8 +47,7 @@ class HomeController extends AbstractController
         $lat = $location->getLatitude();
         $lon = $location->getLongitude();
         $cityName = $location->getAddress();
-        $passes = null;
-        $totalPasses = null;
+        $totalPasses = [];
         $info = [
             'lat' => $lat,
             'lon' => $lon,
@@ -57,17 +56,32 @@ class HomeController extends AbstractController
         if (!is_null($lat) && !is_null($lon)){
             $res = $this->sattelliteCalculation->getVisiblePasses($lat, $lon);
             $totalPasses = $res['totalPasses'];
-            $passes = $res['passes'];
         }
 
+        // Until the visitor gives a place, the service answers with Paris as an example
         $request = $requestStack->getCurrentRequest();
-        $isPostRequest = $request->isMethod('POST');
+        $located = $request->getSession()->has('location');
 
         return $this->render('home/index.html.twig', [
-            'passes' => $passes,
-            'totalPasses' => $totalPasses,
+            'passes' => $totalPasses,
             'info' => $info,
-            'isPostRequest' => $isPostRequest
+            'located' => $located,
+            'notFound' => !$located && $request->query->has('city')
+        ]);
+    }
+
+    /** The visual shown around a pass, with a clock that can be moved. Development only. */
+    #[Route('/test/passage', name: 'passage_test', env: 'dev')]
+    public function passageTest(): Response
+    {
+        $location = $this->locationService->getLatLonCity();
+        $res = $this->sattelliteCalculation->getVisiblePasses($location->getLatitude(), $location->getLongitude());
+
+        return $this->render('home/passage_test.html.twig', [
+            'passes' => $res['totalPasses'],
+            'info' => ['lat' => $location->getLatitude(), 'lon' => $location->getLongitude(), 'city' => $location->getAddress()],
+            'located' => true,
+            'notFound' => false
         ]);
     }
 
