@@ -1,0 +1,36 @@
+{# One line of a facts list; nothing is printed when the value is unknown #}
+{% macro fact(label, value) %}
+    {% if (value ~ '')|trim is not same as('') %}<div><dt>{{ label|trans }}</dt><dd>{{ value }}</dd></div>{% endif %}
+{% endmacro %}
+
+{# A label of the space database ("Flight Engineer"), in the language of the page #}
+{% macro label(text) %}{{ text ? text|trans({}, 'wiki') }}{% endmacro %}
+
+{# A number with its unit; French writes a decimal comma #}
+{% macro measure(value, unit) %}{% if value %}{{ app.request.locale == 'fr' ? (value ~ '')|replace({'.': ','}) : value }} {{ unit }}{% endif %}{% endmacro %}
+
+{# A long text of the space database; when no French version could be had, say so #}
+{% macro prose(text, class = '') %}
+    {% set version = text|translate_db(app.request.locale) %}
+    {% set foreign = app.request.locale == 'fr' and text and version == text %}
+    {% if foreign %}<p class="muted">{{ 'wiki.english'|trans }}</p>{% endif %}
+    <section class="prose quotable {{ class }}"{% if foreign %} lang="en"{% endif %}>{{ version }}</section>
+{% endmacro %}
+
+{% macro agency_link(agency) %}<a class="link" href="{{ path('agency', {nameSlug: agency.name|slug|lower, idApi: agency.idApi}) }}">{{ _self.label(agency.name) }}</a>{% endmacro %}
+
+{% macro day(date) %}{% if date %}<time datetime="{{ date|date('c') }}" data-local>{{ date|date('Y-m-d') }}</time>{% endif %}{% endmacro %}
+
+{% macro external(url, label) %}
+    {% if url %}<li><a class="link" href="{{ url }}" target="_blank" rel="noopener">{{ label|trans }}</a></li>{% endif %}
+{% endmacro %}
+
+{% macro person(astronaut) %}
+    <li>
+        {% if astronaut.profileImg %}<img class="face" src="{{ astronaut.profileImg }}" alt="" loading="lazy">{% endif %}
+        <div>
+            <h3><a href="{{ path('astronaut', {nameAstro: astronaut.name|slug|lower, idApi: astronaut.idApi}) }}">{{ astronaut.name }}</a></h3>
+            <p>{{ _self.label(astronaut.role) }}{% if astronaut.role and astronaut.nationality %}, {% endif %}{% if astronaut.nationality %}{{ 'wiki.nationality'|trans({'%nationality%': astronaut.nationality|trans({}, 'wiki')}) }}{% endif %}</p>
+        </div>
+    </li>
+{% endmacro %}

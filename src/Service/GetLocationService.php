@@ -81,7 +81,7 @@ class GetLocationService
         if (!is_null($session->get('location'))) {
             return $session->get('location');
         }
-        return new Location(48.0, 2.33, "Paris");
+        return new Location(48.857, 2.352, "Paris");
     }
 
     /**
@@ -89,15 +89,15 @@ class GetLocationService
      * @param string $city
      * @throws TransportExceptionInterface
      */
-    public function callApiCity(string $city): Location
+    public function callApiCity(string $city): ?Location
     {
-        $response = $this->client->request('GET', "https://nominatim.openstreetmap.org/search?format=json&q=" . $city);
+        $response = $this->client->request('GET', "https://nominatim.openstreetmap.org/search?format=json&q=" . urlencode($city));
         $location = null;
         if ($response->getStatusCode() !== 500 && count($response->toArray()) !== 0) {
             $cityInfo = $response->toArray()[0];
             $lat = (float) $cityInfo['lat'];
             $lon = (float) $cityInfo['lon'];
-            $cityName = $cityInfo['display_name'];
+            $cityName = trim(explode(',', $cityInfo['display_name'])[0]);
             $location = new Location($lat,$lon, $cityName);
             $this->requestStack->getSession()->set('location', $location);
         }

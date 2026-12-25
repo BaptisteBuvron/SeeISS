@@ -1,0 +1,35 @@
+{% extends 'home/index.html.twig' %}
+{# Test page for the visual shown around a pass; the route only exists in the dev environment #}
+{% block title %}Test du passage - SeeISS{% endblock %}
+{% block map %}{% endblock %}
+{% block list %}
+    <form id="test-panel" class="test-panel" onsubmit="return false">
+        {% if passes %}
+            <div>
+                <button type="button" name="play" data-play="Lecture" data-pause="Pause">Pause</button>
+                <input type="range" name="time" min="-660" max="400" step="1" aria-label="Instant">
+                <output></output>
+            </div>
+            <div>
+                <button type="button" data-go="off">Page normale</button>
+                <button type="button" data-go="long">10 min avant</button>
+                <button type="button" data-go="minute">1 min avant</button>
+                <button type="button" data-go="start">Apparition</button>
+                <button type="button" data-go="top">Au plus haut</button>
+                <button type="button" data-go="end">Disparition</button>
+                <button type="button" data-go="after">Après</button>
+            </div>
+            <div>
+                <label>Vitesse <select name="speed"><option value="1">×1 (réelle)</option><option value="5">×5</option><option value="20">×20</option></select></label>
+                <label>Passage <select name="pass">{% for pass in passes %}<option value="{{ pass.index }}">{{ pass.date }}, {{ pass.time }}, {{ pass.maxEl }}°</option>{% endfor %}</select></label>
+            </div>
+        {% else %}
+            <p>Aucun passage visible ici dans les 15 prochains jours.</p>
+        {% endif %}
+        <p>Lieu :
+            {% for name, at in {'Lyon': [45.76, 4.84], 'Quito': [-0.18, -78.47], 'Sydney': [-33.87, 151.21], 'Ushuaïa': [-54.8, -68.3], 'Montréal': [45.5, -73.57]} %}
+                <a href="{{ path('passage_test', {city: name, lat: at[0], lon: at[1]}) }}"{% if name == info.city %} aria-current="true"{% endif %}>{{ name }}</a>
+            {% endfor %}
+        </p>
+    </form>
+{% endblock %}

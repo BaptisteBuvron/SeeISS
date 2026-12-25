@@ -1,0 +1,101 @@
+{# Why the ISS can be seen, and the questions people ask. Expects `next` (a pass or null), `info`, `climb` #}
+{% macro label(angle, text, class = '') %}
+    <g transform="rotate({{ -angle }})"><path class="{{ class ?: 'd-line' }}" d="M0 0H150"/><g transform="translate(160 0) rotate({{ angle }})"><text class="{{ class ? 'd-strong' }}" y="4">{{ text }}</text></g></g>
+{% endmacro %}
+
+<section id="faq" class="section wrap why">
+    <div>
+        <h2 class="heading">{{ 'why.title'|trans }}</h2>
+        <p>{{ 'why.intro'|trans }}</p>
+        <ol class="why-steps">
+            <li>{{ 'why.step1'|trans }}</li>
+            <li>{{ 'why.step2'|trans }}</li>
+            <li>{{ 'why.step3'|trans }}</li>
+        </ol>
+    </div>
+    <figure>
+        <svg class="diagram" viewBox="0 0 460 230" role="img" aria-label="{{ 'why.alt'|trans }}">
+            <path class="d-shadow" d="M215 130H460V230H215Z"/>
+            <circle class="d-day" cx="215" cy="330" r="200"/>
+            <path class="d-night" d="M215 130A200 200 0 0 1 415 330H215Z"/>
+            <path class="d-sun" d="M8 40H452M8 65H452M8 96H226M8 150H124M8 190H68"/>
+            <path class="d-sun-tip" d="M446 36l7 4-7 4M446 61l7 4-7 4M221 92l7 4-7 4M119 146l7 4-7 4M63 186l7 4-7 4"/>
+            <path class="d-orbit" d="M35 179A235 235 0 0 1 338.5 130"/>
+            <path class="d-orbit is-dark" d="M338.5 130A235 235 0 0 1 381 164"/>
+            <path class="d-sight" d="M242 100L261 123"/>
+            <circle class="d-iss" cx="239.6" cy="96.3" r="5"/>
+            <g class="d-person" transform="translate(263.4 136) rotate(14)"><circle cy="-10" r="2.6"/><path d="M0 -7V0"/></g>
+            <text x="8" y="27">{{ 'why.sun'|trans }}</text>
+            <text class="d-strong" x="252" y="84">{{ 'why.iss'|trans }}</text>
+            <text class="d-on-night" x="222" y="174">{{ 'why.you'|trans }}</text>
+            <text x="454" y="147" text-anchor="end">{{ 'why.shadow1'|trans }}</text>
+            <text x="454" y="164" text-anchor="end">{{ 'why.shadow2'|trans }}</text>
+            <text class="d-on-day" x="130" y="212" text-anchor="middle">{{ 'why.day'|trans }}</text>
+        </svg>
+        <figcaption class="muted">{{ 'why.scale'|trans }}</figcaption>
+    </figure>
+</section>
+
+<section class="section wrap">
+    <h2 class="heading">{{ 'faq.title'|trans }}</h2>
+    <div class="faq">
+        <details open>
+            <summary>{{ 'faq.look.q'|trans }}</summary>
+            <div>
+                <p>{{ 'faq.look.a'|trans }}</p>
+                <ul class="faq-compare">
+                    <li><svg viewBox="0 0 160 40" aria-hidden="true"><path class="d-trail" d="M8 32Q75 4 146 12"/><circle class="d-iss" cx="146" cy="12" r="4.5"/></svg><strong>{{ 'faq.look.iss'|trans }}</strong><span>{{ 'faq.look.issText'|trans }}</span></li>
+                    <li><svg viewBox="0 0 160 40" aria-hidden="true"><path class="d-blink" d="M8 32Q75 4 146 12"/><circle class="d-red" cx="140" cy="8" r="3"/><circle class="d-green" cx="152" cy="15" r="3"/></svg><strong>{{ 'faq.look.plane'|trans }}</strong><span>{{ 'faq.look.planeText'|trans }}</span></li>
+                    <li><svg viewBox="0 0 160 40" aria-hidden="true"><circle class="d-dot" cx="80" cy="20" r="3.5"/></svg><strong>{{ 'faq.look.star'|trans }}</strong><span>{{ 'faq.look.starText'|trans }}</span></li>
+                    <li><svg viewBox="0 0 160 40" aria-hidden="true">{% for i in 0..7 %}<circle class="d-dot" cx="{{ 18 + i * 17 }}" cy="{{ 31 - i * 2.6 }}" r="2"/>{% endfor %}</svg><strong>{{ 'faq.look.train'|trans }}</strong><span>{{ 'faq.look.trainText'|trans }}</span></li>
+                </ul>
+            </div>
+        </details>
+        <details>
+            <summary>{{ 'faq.where.q'|trans }}</summary>
+            <div class="faq-two">
+                <div>
+                    <p>{{ 'faq.where.a'|trans }}</p>
+                    <p>{{ 'faq.where.fist'|trans }}</p>
+                    {% if next %}<p><strong>{{ 'faq.example'|trans }}</strong> {{ 'faq.where.ex'|trans({'%city%': info.city, '%climb%': climb})|raw }}</p>{% endif %}
+                </div>
+                <svg class="diagram" viewBox="0 0 400 220" role="img" aria-label="{{ 'faq.where.alt'|trans }}">
+                    <path class="d-ground" d="M8 196H392"/>
+                    <path class="d-line" d="M190 196A150 150 0 0 0 40 46"/>
+                    <g class="d-person" transform="translate(40 196) scale(1.7)"><circle cy="-13" r="2.8"/><path d="M0 -10V0M0 -8L7 -8.5"/></g>
+                    <g transform="translate(40 196)">
+                        {% set high = next ? next.maxEl : 0 %}
+                        <text x="160" y="17">{{ 'faq.where.horizon'|trans }}</text>
+                        {% if high == 0 or high > 22 %}{{ _self.label(10, 'faq.where.one'|trans) }}{% endif %}
+                        {% if (high - 45)|abs > 9 %}{{ _self.label(45, 'faq.where.half'|trans) }}{% endif %}
+                        {% if high < 78 %}{{ _self.label(90, 'faq.where.top'|trans) }}{% endif %}
+                        {% if high %}{{ _self.label(high, 'faq.where.next'|trans({'%height%': high}), 'd-accent') }}{% endif %}
+                    </g>
+                </svg>
+            </div>
+        </details>
+        <details>
+            <summary>{{ 'faq.tool.q'|trans }}</summary>
+            <div>
+                <p>{{ 'faq.tool.a'|trans }}</p>
+                <ul class="faq-bright">
+                    {% for key, r in {faint: 1.2, vega: 3.2, sirius: 4.6, iss: 7, venus: 8.4} %}
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="{{ key == 'iss' ? 'd-iss' : 'd-dot' }}" cx="12" cy="12" r="{{ r }}"/></svg><span>{% if key == 'iss' %}<strong>{{ ('faq.tool.' ~ key)|trans }}</strong>{% else %}{{ ('faq.tool.' ~ key)|trans }}{% endif %}</span></li>
+                    {% endfor %}
+                </ul>
+                <p class="muted">{{ 'faq.tool.magnitude'|trans }}</p>
+            </div>
+        </details>
+        {% for key in ['remind', 'fade', 'often', 'none', 'clouds', 'time'] %}
+            <details>
+                <summary>{{ ('faq.' ~ key ~ '.q')|trans }}</summary>
+                <div><p>{{ ('faq.' ~ key ~ '.a')|trans }}</p></div>
+            </details>
+        {% endfor %}
+        <details>
+            <summary>{{ 'faq.people.q'|trans }}</summary>
+            <div><p>{{ 'faq.people.a'|trans }}</p><p><a class="link" href="{{ path('explore') }}">{{ 'faq.people.link'|trans }}</a></p></div>
+        </details>
+    </div>
+    <p class="faq-live"><a class="link" href="{{ path('live') }}">{{ 'home.liveLink'|trans }}</a></p>
+</section>

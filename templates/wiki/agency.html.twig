@@ -1,229 +1,84 @@
 {% extends 'base.html.twig' %}
-{% block title %}SeeISS - Agency: {{ agency.name }}{% endblock %}
+{% import 'wiki/_macros.html.twig' as ui %}
+{% block title %}SeeISS - {{ agency.name|trans({}, 'wiki') }}{% endblock %}
 
 {% block body %}
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 dark:text-gray-250 wiki-passage-container">
-    
-    <!-- Page Header (Airy & Unboxed) -->
-    <div class="space-y-4 mb-10">
-        <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center text-xs font-bold text-indigo-650 dark:text-indigo-400 uppercase tracking-widest">
-                <i class="fas fa-building mr-1.5"></i>{% trans %}spaceAgency{% endtrans %}
-            </span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-gray-900 border border-slate-200 dark:border-gray-800 text-slate-600 dark:text-gray-400">
-                {{ agency.type }}
-            </span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-gray-900 border border-slate-200 dark:border-gray-800 text-slate-600 dark:text-gray-400">
-                <i class="fas fa-flag mr-1 text-[10px] opacity-70"></i>{{ agency.countryCode }}
-            </span>
-        </div>
-        
-        <div class="flex flex-col sm:flex-row gap-6 items-start justify-between">
-            <div class="space-y-2">
-                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    {{ agency.name }}
-                </h1>
-                <p class="text-slate-500 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-                    {{ agency.abbrev ? (('abbreviatedAs'|trans) ~ ' ' ~ agency.abbrev ~ '.') : ('officialProfile'|trans) }}
-                </p>
-            </div>
-            
-            {% if agency.logoUrl %}
-                <div class="w-20 h-20 bg-white dark:bg-gray-950 p-2.5 rounded-2xl border border-slate-200/60 dark:border-gray-800/80 shadow-sm flex items-center justify-center flex-shrink-0">
-                    <img src="{{ agency.logoUrl }}" alt="{{ agency.name }} Logo" class="max-w-full max-h-full object-contain filter dark:brightness-110">
-                </div>
-            {% endif %}
-        </div>
-    </div>
+<article class="wrap page">
+    <h1 class="title">{{ ui.label(agency.name) }}</h1>
+    <p class="article-lead">{% set countries = (agency.countryCode ?? '')|split(',')|filter(v => v) %}
+        {% set where = countries|length > 3 ? 'wiki.members'|trans({'%n%': countries|length}) : countries|map(v => ('country.' ~ v)|trans({}, 'wiki')|replace({'country.': ''}))|join(', ') %}
+        {{ [agency.abbrev, agency.type ? agency.type|trans({}, 'wiki'), where]|filter(v => v)|join(', ') }}</p>
 
-    <!-- Layout Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
-        <!-- Left Column: Description & Fleets (Editorial Flow) -->
-        <div class="lg:col-span-8 space-y-12">
-            
-            <!-- Description -->
-            <div class="space-y-4 wiki-passage-container">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
-                    {% trans %}agencyOverview{% endtrans %}
-                </h2>
-                <div class="text-slate-700 dark:text-gray-300 leading-relaxed text-base sm:text-lg text-justify whitespace-pre-line font-medium">
-                    {{ agency.description | translate_db(app.request.locale) }}
-                </div>
-            </div>
+    <div class="article">
+        <div>
+            {{ ui.prose(agency.description, 'prose-lines') }}
 
-            <!-- Rocket Fleet (Launchers as list items) -->
             {% if agency.launchers.count > 0 %}
-                <div class="space-y-6">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
-                        {% trans %}rocketFleet{% endtrans %}
-                    </h2>
-                    <div class="divide-y divide-slate-150 dark:divide-gray-850">
+                <section>
+                    <h2 class="heading">{% trans %}rocketFleet{% endtrans %}</h2>
+                    <ul class="entries">
                         {% for launcher in agency.launchers %}
-                            <div class="py-6 first:pt-0 last:pb-0 flex flex-col sm:flex-row gap-6 items-start justify-between group">
-                                <div class="flex flex-col sm:flex-row gap-4 items-start flex-grow">
-                                    <!-- Image -->
-                                    <div class="w-full sm:w-28 aspect-video sm:aspect-[4/3] rounded-xl overflow-hidden bg-slate-950 border border-slate-200/60 dark:border-gray-800 flex-shrink-0">
-                                        <img src="{{ launcher.imageUrl }}" 
-                                             alt="{{ launcher.name }}" 
-                                             class="w-full h-full object-cover">
-                                    </div>
-                                    
-                                    <div class="space-y-2 flex-grow">
-                                        <h4 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-650 dark:group-hover:text-indigo-400 transition-colors">
-                                            {{ launcher.name }}
-                                        </h4>
-                                        <p class="text-xs text-slate-500 dark:text-gray-400 font-semibold">
-                                            {{ launcher.fullName ?: launcher.family ?: 'Active launcher' }}
-                                        </p>
-                                        
-                                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-gray-400 font-mono">
-                                            <span>{% trans %}length{% endtrans %}: <strong class="text-slate-700 dark:text-gray-300">{{ launcher.length ? launcher.length ~ 'm' : 'N/A' }}</strong></span>
-                                            <span>&bull;</span>
-                                            <span>{% trans %}diameter{% endtrans %}: <strong class="text-slate-700 dark:text-gray-300">{{ launcher.diameter ? launcher.diameter ~ 'm' : 'N/A' }}</strong></span>
-                                            <span>&bull;</span>
-                                            <span>{% trans %}maxStages{% endtrans %}: <strong class="text-slate-700 dark:text-gray-300">{{ launcher.maxStage ?: 'N/A' }}</strong></span>
-                                        </div>
-
-                                        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold mt-1">
-                                            <span class="text-emerald-600 dark:text-emerald-450"><i class="fas fa-check-circle mr-1 text-[10px]"></i>{{ launcher.successfulLaunches }} OK</span>
-                                            <span class="text-red-650 dark:text-red-400"><i class="fas fa-times-circle mr-1 text-[10px]"></i>{{ launcher.failedLaunch }} KO</span>
-                                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-450 text-[10px] border border-emerald-500/15">
-                                                Streak: {{ launcher.consecutiveSuccessfulLaunches }} OK
-                                            </span>
-                                        </div>
-                                    </div>
+                            <li>
+                                {% if launcher.imageUrl %}<img src="{{ launcher.imageUrl }}" alt="" loading="lazy">{% endif %}
+                                <div class="flex-1">
+                                    <h3>{{ launcher.fullName ?: launcher.name }}</h3>
+                                    <dl class="facts mt-3">
+                                        {{ ui.fact('length', ui.measure(launcher.length, 'm')) }}
+                                        {{ ui.fact('diameter', ui.measure(launcher.diameter, 'm')) }}
+                                        {{ ui.fact('maxStages', launcher.maxStage) }}
+                                        {{ ui.fact('successfulFlights', launcher.successfulLaunches) }}
+                                        {{ ui.fact('wiki.failed', launcher.failedLaunch) }}
+                                        {{ ui.fact('wiki.streak', launcher.consecutiveSuccessfulLaunches) }}
+                                    </dl>
+                                    <ul class="plain-links">
+                                        {{ ui.external(launcher.wikiUrl, 'readWikipedia') }}
+                                        {{ ui.external(launcher.infoUrl, 'wiki.details') }}
+                                    </ul>
                                 </div>
-                                
-                                <div class="flex sm:flex-col items-center sm:items-end gap-2 flex-shrink-0 self-stretch sm:justify-between py-1">
-                                    {% if launcher.wikiUrl %}
-                                        <a href="{{ launcher.wikiUrl }}" target="_blank" rel="noopener"
-                                           class="inline-flex items-center text-xs font-bold text-slate-650 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition-colors bg-slate-50 hover:bg-slate-100 dark:bg-gray-900 dark:hover:bg-gray-800/80 border border-slate-200 dark:border-gray-800 px-3 py-1.5 rounded-xl">
-                                            <i class="fab fa-wikipedia-w mr-1 text-[10px]"></i>
-                                            <span>Wiki</span>
-                                        </a>
-                                    {% endif %}
-                                    {% if launcher.infoUrl %}
-                                        <a href="{{ launcher.infoUrl }}" target="_blank" rel="noopener"
-                                           class="inline-flex items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-                                            <span>Specs</span>
-                                            <i class="fas fa-external-link-alt text-[9px] ml-1 opacity-70"></i>
-                                        </a>
-                                    {% endif %}
-                                </div>
-                            </div>
+                            </li>
                         {% endfor %}
-                    </div>
-                </div>
+                    </ul>
+                </section>
             {% endif %}
 
-            <!-- Spacecraft Configurations -->
             {% if agency.spaceCraftConfigs.count > 0 %}
-                <div class="space-y-6">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
-                        {% trans %}spacecraftStages{% endtrans %}
-                    </h2>
-                    <div class="divide-y divide-slate-150 dark:divide-gray-850">
-                        {% for spacecraft in agency.spaceCraftConfigs %}
-                            <div class="py-6 first:pt-0 last:pb-0 flex flex-col sm:flex-row gap-6 items-start justify-between group">
-                                <div class="flex flex-col sm:flex-row gap-4 items-start flex-grow">
-                                    <div class="w-full sm:w-28 aspect-video sm:aspect-[4/3] rounded-xl overflow-hidden bg-slate-950 border border-slate-200/60 dark:border-gray-800 flex-shrink-0">
-                                        <img src="{{ spacecraft.imageUrl }}" 
-                                             alt="{{ spacecraft.name }}" 
-                                             class="w-full h-full object-cover">
-                                    </div>
-                                    
-                                    <div class="space-y-2 flex-grow">
-                                        <h4 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-650 dark:group-hover:text-indigo-400 transition-colors">
-                                            {{ spacecraft.name }}
-                                        </h4>
-                                        <p class="text-sm text-slate-650 dark:text-gray-300 font-medium">
-                                            {{ spacecraft.capability | translate_db(app.request.locale) ?: 'N/A' }}
-                                        </p>
-                                        
-                                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-gray-400 font-mono">
-                                            <span>Crew: <strong class="text-slate-700 dark:text-gray-300 font-bold"><i class="fas fa-users mr-1 opacity-70"></i>{{ spacecraft.crewCapacity ?: '0' }}</strong></span>
-                                            <span>&bull;</span>
-                                            <span>{% trans %}length{% endtrans %}: <strong class="text-slate-700 dark:text-gray-300 font-bold">{{ spacecraft.height ? spacecraft.height ~ 'm' : 'N/A' }}</strong></span>
-                                            <span>&bull;</span>
-                                            <span>{% trans %}diameter{% endtrans %}: <strong class="text-slate-700 dark:text-gray-300 font-bold">{{ spacecraft.diameter ? spacecraft.diameter ~ 'm' : 'N/A' }}</strong></span>
-                                        </div>
-                                    </div>
+                <section>
+                    <h2 class="heading">{% trans %}spacecraftStages{% endtrans %}</h2>
+                    <ul class="entries">
+                        {% for craft in agency.spaceCraftConfigs %}
+                            <li>
+                                {% if craft.imageUrl %}<img src="{{ craft.imageUrl }}" alt="" loading="lazy">{% endif %}
+                                <div class="flex-1">
+                                    <h3>{{ craft.name }}</h3>
+                                    <p>{{ craft.capability|translate_db(app.request.locale) }}</p>
+                                    <dl class="facts mt-3">
+                                        {{ ui.fact('wiki.crew', craft.crewCapacity) }}
+                                        {{ ui.fact('length', ui.measure(craft.height, 'm')) }}
+                                        {{ ui.fact('diameter', ui.measure(craft.diameter, 'm')) }}
+                                    </dl>
+                                    <ul class="plain-links">{{ ui.external(craft.wikiLink, 'readWikipedia') }}</ul>
                                 </div>
-                                
-                                {% if spacecraft.wikiLink %}
-                                    <div class="flex-shrink-0 self-center py-1">
-                                        <a href="{{ spacecraft.wikiLink }}" target="_blank" rel="noopener"
-                                           class="inline-flex items-center text-xs font-bold text-slate-650 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition-colors bg-slate-50 hover:bg-slate-100 dark:bg-gray-900 dark:hover:bg-gray-800/80 border border-slate-200 dark:border-gray-800 px-3 py-1.5 rounded-xl">
-                                            <i class="fab fa-wikipedia-w mr-1 text-[10px]"></i>
-                                            <span>Wiki</span>
-                                        </a>
-                                    </div>
-                                {% endif %}
-                            </div>
+                            </li>
                         {% endfor %}
-                    </div>
-                </div>
+                    </ul>
+                </section>
             {% endif %}
-
         </div>
 
-        <!-- Right Column: Corporate Profile & Official Links -->
-        <div class="lg:col-span-4 space-y-10 lg:sticky lg:top-20">
-            
-            <!-- Agency Profile -->
-            <div class="space-y-4">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
-                    {% trans %}agencyProfile{% endtrans %}
-                </h3>
-                <div class="divide-y divide-slate-100 dark:divide-gray-850 text-sm">
-                    <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">{% trans %}administrator{% endtrans %}</span>
-                        <span class="font-bold text-slate-800 dark:text-white">{{ agency.administrator ?: 'N/A' }}</span>
-                    </div>
-                    <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">{% trans %}countryCode{% endtrans %}</span>
-                        <span class="font-bold text-slate-800 dark:text-white font-mono uppercase">{{ agency.countryCode }}</span>
-                    </div>
-                    <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">{% trans %}foundingYear{% endtrans %}</span>
-                        <span class="font-bold text-slate-800 dark:text-white font-mono">{{ agency.foundingYear }}</span>
-                    </div>
-                    <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">{% trans %}launcherModels{% endtrans %}</span>
-                        <span class="font-bold text-slate-800 dark:text-white font-mono">{{ agency.launchers.count }}</span>
-                    </div>
-                    <div class="flex justify-between py-3">
-                        <span class="text-slate-500 dark:text-gray-400">{% trans %}spacecraftConfigs{% endtrans %}</span>
-                        <span class="font-bold text-slate-800 dark:text-white font-mono">{{ agency.spaceCraftConfigs.count }}</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Official Links -->
-            <div class="space-y-4">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500">
-                    {% trans %}officialLinks{% endtrans %}
-                </h3>
-                <div class="flex flex-col gap-2.5">
-                    {% if agency.infoUrl %}
-                        <a href="{{ agency.infoUrl }}" target="_blank" rel="noopener" 
-                           class="inline-flex items-center space-x-2 bg-slate-50 hover:bg-slate-100 dark:bg-gray-900 dark:hover:bg-gray-850/80 border border-slate-200 dark:border-gray-800 px-3.5 py-2.5 rounded-xl transition-all text-xs font-semibold text-slate-700 dark:text-gray-300">
-                            <i class="fas fa-link text-indigo-650 dark:text-indigo-400 text-sm"></i>
-                            <span>{% trans %}officialWebsite{% endtrans %}</span>
-                        </a>
-                    {% endif %}
-                    {% if agency.wikiUrl %}
-                        <a href="{{ agency.wikiUrl }}" target="_blank" rel="noopener" 
-                           class="inline-flex items-center space-x-2 bg-slate-50 hover:bg-slate-100 dark:bg-gray-900 dark:hover:bg-gray-850/80 border border-slate-200 dark:border-gray-800 px-3.5 py-2.5 rounded-xl transition-all text-xs font-semibold text-slate-700 dark:text-gray-300">
-                            <i class="fab fa-wikipedia-w text-sm text-slate-500"></i>
-                            <span>{% trans %}readWikipedia{% endtrans %}</span>
-                        </a>
-                    {% endif %}
-                </div>
-            </div>
-
-        </div>
+        <aside>
+            {% if agency.logoUrl %}<img class="max-h-28 max-w-[14rem] object-contain" src="{{ agency.logoUrl }}" alt="">{% endif %}
+            <dl class="facts">
+                {% if agency.administrator %}
+                    {% set head = agency.administrator|split(': ', 2) %}
+                    {{ head|length == 2 ? ui.fact(head[0]|trans({}, 'wiki'), head[1]) : ui.fact('administrator', agency.administrator) }}
+                {% endif %}
+                {{ ui.fact('foundingYear', agency.foundingYear) }}
+            </dl>
+            <ul class="plain-links">
+                {{ ui.external(agency.infoUrl, 'officialWebsite') }}
+                {{ ui.external(agency.wikiUrl, 'readWikipedia') }}
+            </ul>
+        </aside>
     </div>
-</div>
+</article>
 {% endblock %}

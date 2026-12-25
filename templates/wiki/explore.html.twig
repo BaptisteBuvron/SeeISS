@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+{% import 'wiki/_macros.html.twig' as ui %}
+{% block title %}SeeISS - {{ 'nav.explore'|trans }}{% endblock %}
+
+{% block body %}
+<div class="wrap page"><h1 class="title max-w-[14em]">{{ 'explore.title'|trans }}</h1></div>
+
+{% for station in get_wiki_spacestations() %}
+    <a class="explore-station" href="{{ path('spacestation', {idApi: station.idApi}) }}">
+        {# NASA, S119-E-010316, public domain #}
+        <img src="{{ asset('images/iss-horizon.webp') }}" width="2200" height="1461" alt="{{ station.name|trans({}, 'wiki') }}">
+        <span class="wrap">
+            <span class="link">{{ 'explore.visit'|trans }}</span>
+            {% if station.founded %}<span>{{ 'explore.since'|trans({'%year%': station.founded|date('Y')}) }}</span>{% endif %}
+            {% if station.width %}<span>{{ 'explore.size'|trans({'%width%': station.width}) }}</span>{% endif %}
+            {% if station.mass %}<span>{{ 'explore.weight'|trans({'%mass%': station.mass|round}) }}</span>{% endif %}
+        </span>
+    </a>
+{% endfor %}
+
+<div class="wrap">
+    <section class="section">
+        <h2 class="heading">{{ 'explore.crew'|trans }}</h2>
+        <ul class="portraits">
+            {% for astronaut in get_wiki_astronauts() %}
+                <li><a href="{{ path('astronaut', {nameAstro: astronaut.name|slug|lower, idApi: astronaut.idApi}) }}">
+                    <img src="{{ astronaut.profileImg }}" alt="" loading="lazy">
+                    <span class="portrait-name">{{ astronaut.name }}</span>
+                    <span class="muted">{{ astronaut.agency ? (astronaut.agency.abbrev ?: astronaut.agency.name|trans({}, 'wiki')) : astronaut.nationality|trans({}, 'wiki') }}</span>
+                </a></li>
+            {% else %}<li class="muted">{{ 'explore.empty'|trans }}</li>{% endfor %}
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2 class="heading">{{ 'explore.launches'|trans }}</h2>
+        <ul class="launches">
+            {% for launch in get_wiki_launches() %}
+                <li><a href="{{ path('launch', {slug: launch.slug, idApi: launch.idApi}) }}">
+                    {% if launch.image %}<img src="{{ launch.image }}" alt="" loading="lazy">{% endif %}
+                    {# "Falcon 9 Block 5 | Crew-13": the mission first, then the rocket #}
+                    <span class="portrait-name">{{ launch.name|split(' | ')|last }}</span>
+                    <span class="muted">{{ launch.name|split(' | ')|first }}, {{ ui.day(launch.windowStart) }}</span>
+                </a></li>
+            {% else %}<li class="muted">{{ 'explore.empty'|trans }}</li>{% endfor %}
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2 class="heading">{{ 'explore.agencies'|trans }}</h2>
+        <ul class="agencies">
+            {% for agency in get_wiki_agencies() %}
+                <li><a href="{{ path('agency', {nameSlug: agency.name|slug|lower, idApi: agency.idApi}) }}">
+                    <span class="agency-logo">{% if agency.logoUrl %}<img src="{{ agency.logoUrl }}" alt="" loading="lazy">{% endif %}</span>
+                    <span>{{ agency.name|trans({}, 'wiki') }}</span>
+                </a></li>
+            {% else %}<li class="muted">{{ 'explore.empty'|trans }}</li>{% endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

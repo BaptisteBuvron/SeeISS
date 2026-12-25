@@ -112,3 +112,213 @@ noVehiclesDocked: Aucun véhicule n'est actuellement arrimé.
 noAstronautsOnboard: Aucun astronaute actuellement à bord.
 port: Port
 docked: Arrimé
+
+# Redesign
+nav.passes: Passages
+nav.live: En direct
+nav.explore: Explorer
+nav.theme: Basculer entre clair et sombre
+nav.lang: English
+nav.skip: Aller au contenu
+share.page: Partager cette page
+share.pass: Partager ce passage
+share.copied: Lien copié
+share.copy: Copier le lien
+share.more: Plus
+footer.madeBy: Réalisé par
+footer.privacy: Politique de confidentialité
+footer.contact: Contact
+home.slogan.1: "Levez les yeux, l'ISS passe au-dessus de vous."
+home.slogan.2: "Ce point brillant, c'est l'ISS."
+home.slogan.3: "L'ISS fait le tour de la Terre en 90 minutes."
+home.slogan.4: "Ni avion, ni étoile : c'est l'ISS."
+home.slogan.5: "À bord de l'ISS, 16 levers de soleil par jour."
+home.slogan.6: "L'ISS file à 27 600 km/h. Soyez à l'heure."
+home.slogan.7: "Des humains vivent à bord de l'ISS. Saluez-les."
+home.title: Voyez la Station spatiale internationale depuis chez vous
+home.intro: "Plusieurs fois par mois, l'ISS traverse le ciel, plus brillante qu'aucune étoile. Elle se voit à l'œil nu."
+home.locate: Utiliser ma position
+home.locating: Localisation…
+home.or: ou saisissez une ville
+home.town: Votre ville
+home.go: Voir les passages
+home.searching: Recherche…
+home.change: "Changer de ville"
+home.notFound: Aucune ville à ce nom. Vérifiez l'orthographe ou ajoutez le pays.
+home.apiError: La recherche de ville ne répond pas. Réessayez dans un instant.
+home.geoError: Votre position n'est pas disponible. Saisissez plutôt votre ville.
+home.above: Au-dessus de
+home.example: "Par exemple, le prochain passage au-dessus de Paris :"
+home.look: "%day% à %time%, regardez %direction%"
+home.crossing: "La Station spatiale internationale file %direction% et %climb%. Visible %minutes% min, à l'œil nu, %brightness%."
+home.none: "Aucun passage visible à %city% dans les 15 prochains jours. Cela arrive : il faut un ciel sombre alors que la station est encore au soleil."
+home.next: "L'ISS au-dessus de %city%, ces 15 prochains jours"
+home.liveLink: Où est-elle en ce moment ?
+day.today: Ce matin
+day.tonight: Ce soir
+day.tomorrow: Demain matin
+day.tomorrowEvening: Demain soir
+bright.high: très brillante
+bright.mid: brillante
+bright.low: discrète
+pass.appears: Apparaît
+pass.highest: Au plus haut
+pass.fades: Disparaît
+pass.brightness: "Luminosité"
+pass.high: "%height%° de hauteur"
+pass.min: "%minutes% min"
+pass.ground: "Au-dessus de quels pays"
+pass.zenith: "au-dessus de vous"
+pass.skyLabel: Trajectoire de la station dans le ciel
+dir.N: vers le nord
+dir.NNE: vers le nord-nord-est
+dir.NE: vers le nord-est
+dir.ENE: vers l'est-nord-est
+dir.E: vers l'est
+dir.ESE: vers l'est-sud-est
+dir.SE: vers le sud-est
+dir.SSE: vers le sud-sud-est
+dir.S: vers le sud
+dir.SSW: vers le sud-sud-ouest
+dir.SW: vers le sud-ouest
+dir.WSW: vers l'ouest-sud-ouest
+dir.W: vers l'ouest
+dir.WNW: vers l'ouest-nord-ouest
+dir.NW: vers le nord-ouest
+dir.NNW: vers le nord-nord-ouest
+live.title: La station, en ce moment
+live.lat: Latitude
+live.lon: Longitude
+live.alt: Altitude
+live.speed: Vitesse
+live.legend: En pointillé, les 45 dernières minutes. En trait plein, les 90 prochaines. La moitié ombrée de la carte est dans la nuit.
+live.follow: Suivre la station
+live.credit: Vidéo fournie par la
+explore.title: À bord de la Station spatiale internationale
+explore.visit: Découvrir la station
+explore.since: En orbite depuis %year%
+explore.size: "%width% m de large"
+explore.weight: "%mass% tonnes"
+explore.crew: Astronautes
+explore.launches: Lancements
+explore.agencies: Agences
+explore.empty: Rien pour l'instant.
+wiki.crew: Équipage
+wiki.failed: Vols échoués
+wiki.streak: Succès d'affilée
+wiki.details: Détails techniques
+notFound.title: Cette page est hors de portée
+notFound.text: L'adresse est peut-être erronée, ou la page a changé de place.
+notFound.back: Voir les prochains passages
+
+passage.soon: "L'ISS arrive"
+passage.now: "L'ISS est là"
+passage.gone: "L'ISS est passée"
+passage.before: avant son apparition
+passage.left: encore visible
+passage.prepare: "Sortez et tournez-vous %direction%."
+passage.where: "Elle apparaîtra à %height%° de hauteur. Pour mesurer : bras tendu, un poing fermé couvre 10° de ciel. %fists%"
+passage.fist: "Placez-en un juste au-dessus de l'horizon."
+passage.fists: "Empilez-en %n% à partir de l'horizon."
+passage.share: Partager ce passage
+passage.invite: "L'ISS passe au-dessus de %city% à %time%. Regardez %direction% !"
+passage.follow: "Regardez %direction%, à %height%° de hauteur."
+passage.rising: "Elle monte encore, jusqu'à %height%°."
+passage.toShadow: "Elle file %direction% et va s'éteindre dans l'ombre de la Terre."
+passage.toHorizon: "Elle redescend %direction%."
+passage.shadow: "Elle est entrée dans l'ombre de la Terre."
+passage.horizon: "Elle se perd près de l'horizon."
+passage.next: "Prochain passage : %day% à %time%."
+
+home.close: "Fermer"
+home.whereAreYou: "D'où regardez-vous ?"
+home.listHelp: "Chaque ligne indique l'heure, d'où l'ISS arrive, où elle repart et à quelle hauteur elle monte. Touchez une ligne pour voir son trajet."
+height.climb1: "reste basse, près de l'horizon (%height%°)"
+height.climb2: "monte à un tiers du ciel (%height%°)"
+height.climb3: "monte à mi-⁠hauteur dans le ciel (%height%°)"
+height.climb4: "passe presque au-dessus de votre tête (%height%°)"
+height.word1: "près de l'horizon"
+height.word2: "à un tiers du ciel"
+height.word3: "à mi-⁠hauteur"
+height.word4: "presque au-dessus de vous"
+pass.to: "vers"
+pass.inSky: "Dans votre ciel"
+caption.path: "Trajectoire de l'ISS"
+caption.when: "dans le ciel de %city%, de %start% à %end%."
+caption.dots: "En pointillé, elle est là mais on ne la voit pas : trop basse ou dans l'ombre de la Terre."
+why.title: "Pourquoi peut-on voir l'ISS ?"
+why.intro: "L'ISS ne brille pas toute seule. Comme la Lune, elle est éclairée par le Soleil et nous renvoie sa lumière."
+why.step1: "Chez vous, le Soleil est couché : le ciel est sombre."
+why.step2: "À 420 km d'altitude, l'ISS est encore en plein soleil."
+why.step3: "Elle brille donc sur un ciel noir, et vous la voyez à l'œil nu."
+why.alt: "Schéma : le Soleil éclaire l'ISS, en altitude, alors que la personne qui la regarde est déjà du côté nuit de la Terre. Plus loin, l'ISS entre dans l'ombre de la Terre et disparaît."
+why.sun: "Lumière du Soleil"
+why.iss: "L'ISS, au soleil"
+why.you: "Vous, la nuit"
+why.shadow1: "Ombre de"
+why.shadow2: "la Terre"
+why.day: "Côté jour"
+why.scale: "Schéma simplifié, sans respect de l'échelle."
+faq.title: "Questions fréquentes"
+faq.example: "Exemple."
+faq.look.q: "Comment reconnaître l'ISS ?"
+faq.look.a: "Cherchez un point blanc très lumineux qui avance sans bruit, sans clignoter et sans s'arrêter."
+faq.look.iss: "L'ISS"
+faq.look.issText: "Un seul point, sans clignoter. Traverse le ciel en quelques minutes."
+faq.look.plane: "Un avion"
+faq.look.planeText: "Clignote, avec des feux rouges et verts."
+faq.look.star: "Une étoile"
+faq.look.starText: "Scintille, mais ne se déplace pas à vue d'œil."
+faq.look.train: "Des satellites Starlink"
+faq.look.trainText: "Plusieurs points à la file."
+faq.where.q: "Où regarder dans le ciel ?"
+faq.where.a: "Tournez-vous d'abord vers la direction indiquée, avec la boussole de votre téléphone par exemple. Levez ensuite les yeux à la hauteur donnée en degrés : 0° à l'horizon, 90° au-dessus de votre tête."
+faq.where.fist: "Pour mesurer sans instrument, tendez le bras et fermez le poing : il couvre environ 10° de ciel. Pour 30°, empilez trois poings à partir de l'horizon."
+faq.where.ex: "Au prochain passage au-dessus de %city%, l'ISS %climb%."
+faq.where.alt: "Schéma des hauteurs dans le ciel : 0° à l'horizon, 10° pour un poing tendu, 45° à mi-⁠hauteur, 90° au-dessus de la tête."
+faq.where.horizon: "0° : l'horizon"
+faq.where.one: "10° : un poing tendu"
+faq.where.half: "45° : mi-⁠hauteur"
+faq.where.top: "90° : au-dessus de vous"
+faq.where.next: "%height%° : le prochain passage"
+faq.tool.q: "Faut-il un télescope ou des jumelles ?"
+faq.tool.a: "Non, vos yeux suffisent. Lors d'un beau passage, l'ISS est plus brillante que toutes les étoiles :"
+faq.tool.faint: "Étoile à peine visible"
+faq.tool.vega: "Véga, une étoile brillante"
+faq.tool.sirius: "Sirius, la plus brillante des étoiles"
+faq.tool.iss: "L'ISS, lors d'un beau passage"
+faq.tool.venus: "Vénus, la plus brillante des planètes"
+faq.tool.magnitude: "Les astronomes parlent de magnitude : plus le nombre est petit, plus l'objet est brillant. Sirius vaut −1,5, un beau passage de l'ISS environ −3,5."
+faq.fade.q: "Pourquoi disparaît-elle parfois d'un coup ?"
+faq.fade.a: "Elle vient d'entrer dans l'ombre de la Terre. Le Soleil ne l'éclaire plus : elle est toujours là, mais on ne la voit plus. C'est la partie en pointillé du schéma ci-dessus."
+faq.often.q: "Pourquoi ne la voit-on pas tous les soirs ?"
+faq.often.a: "L'ISS fait environ 16 tours de la Terre par jour, mais il faut deux conditions en même temps : qu'elle passe près de chez vous, et qu'il fasse nuit au sol alors qu'elle est encore au soleil. C'est le cas en fin de nuit ou en début de soirée, par périodes de quelques jours ou semaines."
+faq.none.q: "Peut-on la voir de partout ?"
+faq.none.a: "Presque : la plupart des habitants de la Terre peuvent la voir. Au-delà d'environ 65° de latitude, au nord comme au sud, elle reste trop près de l'horizon. Exemple : on la voit depuis Paris, Quito ou Sydney, mais pas depuis Tromsø, en Norvège."
+faq.clouds.q: "Et s'il y a des nuages, ou si j'habite en ville ?"
+faq.clouds.a: "Les nuages la cachent, et ce site ne connaît pas la météo : vérifiez-la avant de sortir. Les lumières de la ville, elles, ne gênent presque pas, car l'ISS est très brillante. Éloignez-vous juste des immeubles qui cachent l'horizon."
+faq.time.q: "Combien de temps dure un passage ?"
+faq.time.a: "De une à six minutes environ. L'ISS file à 27 600 km/h : sortez quelques minutes avant l'heure indiquée, le temps que vos yeux s'habituent à la nuit."
+faq.people.q: "Y a-t-il des gens à bord ?"
+faq.people.a: "Oui, en permanence depuis novembre 2000. Quand vous la voyez passer, des astronautes y travaillent, y dorment ou regardent peut-être par le hublot."
+faq.people.link: "Voir qui est à bord"
+
+remind.button: "Me rappeler ce passage"
+remind.title: "Être prévenu 10 minutes avant"
+remind.calendar: "Ajouter à mon agenda"
+remind.calendarText: "Le plus sûr, sur téléphone comme sur ordinateur. Votre agenda sonne même si ce site est fermé."
+remind.google: "Google Agenda"
+remind.googleText: "L'alerte suit les réglages de votre agenda Google."
+remind.notify: "Me prévenir dans ce navigateur"
+remind.notifyText: "Une notification s'affichera si un onglet SeeISS reste ouvert."
+remind.cancel: "Annuler le rappel dans ce navigateur"
+remind.done: "C'est noté. Laissez un onglet SeeISS ouvert."
+remind.cancelled: "Rappel annulé."
+remind.blocked: "Votre navigateur bloque les notifications de ce site. Utilisez plutôt l'agenda."
+remind.event: "L'ISS passe au-dessus de %city%"
+remind.details: "Regardez %direction%. Elle montera jusqu'à %height%° au-dessus de l'horizon."
+faq.remind.q: "Comment être prévenu du prochain passage ?"
+faq.remind.a: "Touchez « Me rappeler ce passage », puis « Ajouter à mon agenda » : votre téléphone sonnera 10 minutes avant. Pour un passage prévu dans plus de quelques jours, vérifiez l'heure ici la veille, car l'orbite de l'ISS est ajustée de temps en temps."
+wiki.english: "Ce texte n'est disponible qu'en anglais pour le moment."
+wiki.nationality: "nationalité %nationality%"
+wiki.members: "%n% pays membres"

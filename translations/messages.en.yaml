@@ -111,3 +111,213 @@ noVehiclesDocked: No vehicles are currently docked.
 noAstronautsOnboard: No astronauts currently onboard.
 port: Port
 docked: Docked
+
+# Redesign
+nav.passes: Passes
+nav.live: Live
+nav.explore: Explore
+nav.theme: Switch between light and dark
+nav.lang: Français
+nav.skip: Skip to content
+share.page: Share this page
+share.pass: Share this pass
+share.copied: Link copied
+share.copy: Copy link
+share.more: More
+footer.madeBy: Made by
+footer.privacy: Privacy policy
+footer.contact: Contact
+home.slogan.1: "Look up, the ISS is passing above you."
+home.slogan.2: "That bright point is the ISS."
+home.slogan.3: "The ISS circles the Earth in 90 minutes."
+home.slogan.4: "Not a plane, not a star: it's the ISS."
+home.slogan.5: "Aboard the ISS, 16 sunrises a day."
+home.slogan.6: "The ISS flies at 27,600 km/h. Be on time."
+home.slogan.7: "People live aboard the ISS. Wave to them."
+home.title: See the International Space Station from your place
+home.intro: "Several times a month the ISS crosses the sky, brighter than any star. No telescope needed."
+home.locate: Use my location
+home.locating: Finding you…
+home.or: or type a town
+home.town: Your town
+home.go: Show passes
+home.searching: Searching…
+home.change: "Change town"
+home.notFound: No town by that name. Check the spelling or add the country.
+home.apiError: The town search did not answer. Try again in a moment.
+home.geoError: Your location is not available. Type your town instead.
+home.above: Above
+home.example: "For example, the next pass above Paris:"
+home.look: "%day% at %time%, look %direction%"
+home.crossing: "The International Space Station heads %direction% and %climb%. Visible for %minutes% min with the naked eye, %brightness%."
+home.none: "No visible pass above %city% in the next 15 days. That happens: the station needs a dark sky and sunlight at the same time."
+home.next: "The ISS above %city%, the next 15 days"
+home.liveLink: Where is it right now?
+day.today: This morning
+day.tonight: Tonight
+day.tomorrow: Tomorrow morning
+day.tomorrowEvening: Tomorrow evening
+bright.high: very bright
+bright.mid: bright
+bright.low: faint
+pass.appears: Appears
+pass.highest: Highest
+pass.fades: Disappears
+pass.brightness: "Brightness"
+pass.high: "%height%° high"
+pass.min: "%minutes% min"
+pass.ground: "Which countries it flies over"
+pass.zenith: "above you"
+pass.skyLabel: Path of the station across the sky
+dir.N: north
+dir.NNE: north-northeast
+dir.NE: northeast
+dir.ENE: east-northeast
+dir.E: east
+dir.ESE: east-southeast
+dir.SE: southeast
+dir.SSE: south-southeast
+dir.S: south
+dir.SSW: south-southwest
+dir.SW: southwest
+dir.WSW: west-southwest
+dir.W: west
+dir.WNW: west-northwest
+dir.NW: northwest
+dir.NNW: north-northwest
+live.title: The station, right now
+live.lat: Latitude
+live.lon: Longitude
+live.alt: Altitude
+live.speed: Speed
+live.legend: The dashed line is the last 45 minutes, the solid line the next 90. The shaded half of the map is in darkness.
+live.follow: Follow the station
+live.credit: Video provided by
+explore.title: Aboard the International Space Station
+explore.visit: Discover the station
+explore.since: In orbit since %year%
+explore.size: "%width% m wide"
+explore.weight: "%mass% tonnes"
+explore.crew: Astronauts
+explore.launches: Launches
+explore.agencies: Agencies
+explore.empty: Nothing here yet.
+wiki.crew: Crew
+wiki.failed: Failed flights
+wiki.streak: Successes in a row
+wiki.details: Technical details
+notFound.title: This page is out of range
+notFound.text: The address may be wrong, or the page may have moved.
+notFound.back: See the next passes
+
+passage.soon: "The ISS is coming"
+passage.now: "The ISS is here"
+passage.gone: "The ISS has passed"
+passage.before: until it appears
+passage.left: still visible
+passage.prepare: "Go outside and face %direction%."
+passage.where: "It will appear %height%° up. To measure: at arm's length, a closed fist covers 10° of sky. %fists%"
+passage.fist: "Hold one just above the horizon."
+passage.fists: "Stack %n% up from the horizon."
+passage.share: Share this pass
+passage.invite: "The ISS passes over %city% at %time%. Look %direction%!"
+passage.follow: "Look %direction%, %height%° up."
+passage.rising: "Still climbing, up to %height%°."
+passage.toShadow: "Heading %direction%, it will fade into the Earth's shadow."
+passage.toHorizon: "Going down %direction%."
+passage.shadow: "It has entered the Earth's shadow."
+passage.horizon: "It is lost near the horizon."
+passage.next: "Next pass: %day% at %time%."
+
+home.close: "Close"
+home.whereAreYou: "Where are you watching from?"
+home.listHelp: "Each line gives the time, where the ISS comes from, where it goes and how high it climbs. Tap a line to see its path."
+height.climb1: "stays low, near the horizon (%height%°)"
+height.climb2: "climbs a third of the way up the sky (%height%°)"
+height.climb3: "climbs halfway up the sky (%height%°)"
+height.climb4: "passes almost right above you (%height%°)"
+height.word1: "near the horizon"
+height.word2: "a third of the way up"
+height.word3: "halfway up"
+height.word4: "almost above you"
+pass.to: "to"
+pass.inSky: "In your sky"
+caption.path: "Path of the ISS"
+caption.when: "in the sky of %city%, from %start% to %end%."
+caption.dots: "Along the dots it is there but cannot be seen: too low, or in the Earth's shadow."
+why.title: "Why can we see the ISS?"
+why.intro: "The ISS does not shine by itself. Like the Moon, it is lit by the Sun and sends that light back to us."
+why.step1: "Where you are, the Sun has set: the sky is dark."
+why.step2: "420 km up, the ISS is still in full sunlight."
+why.step3: "So it shines against a dark sky, and you see it with the naked eye."
+why.alt: "Diagram: the Sun lights the ISS, high up, while the person watching is already on the night side of the Earth. Further on, the ISS enters the Earth's shadow and disappears."
+why.sun: "Sunlight"
+why.iss: "The ISS, in sunlight"
+why.you: "You, at night"
+why.shadow1: "Earth's"
+why.shadow2: "shadow"
+why.day: "Day side"
+why.scale: "Simplified diagram, not to scale."
+faq.title: "Common questions"
+faq.example: "Example."
+faq.look.q: "How do I recognise the ISS?"
+faq.look.a: "Look for a very bright white point that moves without a sound, without blinking and without stopping."
+faq.look.iss: "The ISS"
+faq.look.issText: "A single steady point. Crosses the sky in a few minutes."
+faq.look.plane: "A plane"
+faq.look.planeText: "Blinks, with red and green lights."
+faq.look.star: "A star"
+faq.look.starText: "Twinkles, but does not visibly move."
+faq.look.train: "Starlink satellites"
+faq.look.trainText: "Several points in a line."
+faq.where.q: "Where in the sky should I look?"
+faq.where.a: "First face the direction given, using your phone's compass for example. Then look up to the height given in degrees: 0° is the horizon, 90° is right above your head."
+faq.where.fist: "To measure without tools, stretch out your arm and close your fist: it covers about 10° of sky. For 30°, stack three fists up from the horizon."
+faq.where.ex: "On the next pass over %city%, the ISS %climb%."
+faq.where.alt: "Diagram of heights in the sky: 0° at the horizon, 10° for a fist at arm's length, 45° halfway up, 90° above your head."
+faq.where.horizon: "0°: the horizon"
+faq.where.one: "10°: one fist"
+faq.where.half: "45°: halfway up"
+faq.where.top: "90°: above you"
+faq.where.next: "%height%°: the next pass"
+faq.tool.q: "Do I need a telescope or binoculars?"
+faq.tool.a: "No, your eyes are enough. On a good pass, the ISS is brighter than every star:"
+faq.tool.faint: "A barely visible star"
+faq.tool.vega: "Vega, a bright star"
+faq.tool.sirius: "Sirius, the brightest star"
+faq.tool.iss: "The ISS, on a good pass"
+faq.tool.venus: "Venus, the brightest planet"
+faq.tool.magnitude: "Astronomers speak of magnitude: the smaller the number, the brighter the object. Sirius is −1.5, a good pass of the ISS about −3.5."
+faq.fade.q: "Why does it sometimes vanish all at once?"
+faq.fade.a: "It has just entered the Earth's shadow. The Sun no longer lights it: it is still there, but can no longer be seen. That is the dotted part of the diagram above."
+faq.often.q: "Why can't I see it every evening?"
+faq.often.a: "The ISS circles the Earth about 16 times a day, but two things must happen together: it must pass near you, and it must be night on the ground while it is still in sunlight. That happens before dawn or in the early evening, for a few days or weeks at a time."
+faq.none.q: "Can it be seen from everywhere?"
+faq.none.a: "Almost: most people on Earth can see it. Beyond about 65° of latitude, north or south, it stays too close to the horizon. For example, it can be seen from Paris, Quito or Sydney, but not from Tromsø, in Norway."
+faq.clouds.q: "What if it is cloudy, or I live in a city?"
+faq.clouds.a: "Clouds hide it, and this site does not know the weather: check it before going out. City lights hardly matter, because the ISS is very bright. Just move away from buildings that hide the horizon."
+faq.time.q: "How long does a pass last?"
+faq.time.a: "About one to six minutes. The ISS flies at 27,600 km/h: go outside a few minutes early, so your eyes can get used to the dark."
+faq.people.q: "Are there people on board?"
+faq.people.a: "Yes, without a break since November 2000. When you see it pass, astronauts are working, sleeping or perhaps looking out of the window up there."
+faq.people.link: "See who is on board"
+
+remind.button: "Remind me of this pass"
+remind.title: "Get a reminder 10 minutes before"
+remind.calendar: "Add to my calendar"
+remind.calendarText: "The safest way, on a phone or a computer. Your calendar rings even if this site is closed."
+remind.google: "Google Calendar"
+remind.googleText: "The alert follows the settings of your Google calendar."
+remind.notify: "Notify me in this browser"
+remind.notifyText: "A notification will appear if a SeeISS tab stays open."
+remind.cancel: "Cancel the reminder in this browser"
+remind.done: "Noted. Keep a SeeISS tab open."
+remind.cancelled: "Reminder cancelled."
+remind.blocked: "Your browser blocks notifications from this site. Use the calendar instead."
+remind.event: "The ISS passes over %city%"
+remind.details: "Look %direction%. It will climb to %height%° above the horizon."
+faq.remind.q: "How can I be told about the next pass?"
+faq.remind.a: "Tap \"Remind me of this pass\", then \"Add to my calendar\": your phone will ring 10 minutes before. For a pass more than a few days away, check the time here the day before, because the orbit of the ISS is adjusted now and then."
+wiki.english: "This text is in English."
+wiki.nationality: "%nationality%"
+wiki.members: "%n% member countries"
